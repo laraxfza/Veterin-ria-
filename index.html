@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Edu Plan</title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+
+    <header>
+        <div class="header-inner">
+
+
+            <!-- LOGO -->
+            <div class="logo">
+                <a href="#">
+                    <img src="./assets/unnamed.png" alt="Logo do Edu Plan">
+                </a>
+            </div>
+
+
+            <!-- MENU -->
+            <nav class="nav">
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Recursos</a></li>
+                    <li><a href="#">Benefícios</a></li>
+                    <li><a href="#">Sobre</a></li>
+                    <li><a href="#">Depoimentos</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+
+
+                <!-- BOTÕES -->
+                <div class="acoes">
+                    <a href="#" class="btn-entrar">Entrar</a>
+                    <a href="#" class="btn-cadastrar">Cadastrar</a>
+                </div>
+            </nav>
+
+
+            <!-- BOTÃO MOBILE -->
+            <button class="hamburguer" id="btn-menu">☰</button>
+
+
+        </div>
+    </header>
+
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Planet | Painel Veterinário</title>
+<style>
+:root {
+  --red: #c6283d;
+  --red-dark: #a91f32;
+  --red-soft: #fff0f2;
+  --ink: #202638;
+  --muted: #778092;
+  --line: #e7e9ef;
+  --bg: #f7f8fb;
+  --green: #27835d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+}
+
+button { font: inherit; cursor: pointer; }
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 225px minmax(0,1fr);
+}
+
+.sidebar {
+  background: white;
+  border-right: 1px solid var(--line);
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 9px 30px;
+  color: var(--red);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--red);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.nav-caption {
+  padding: 12px;
+  color: #a0a6b2;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+nav { display: grid; gap: 4px; }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: transparent;
+  color: #5b6374;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.nav .ico { width: 18px; }
+
+.nav:hover,
+.nav.active {
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 700;
+}
+
+.help {
+  margin-top: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.help strong { font-size: 11px; }
+
+.help p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.help button {
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  background: var(--red);
+  color: white;
+  padding: 9px;
+}
+
+main { min-width: 0; }
+
+.topbar {
+  height: 65px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+}
+
+.crumb { font-size: 11px; color: var(--muted); }
+
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.profile { display: flex; align-items: center; gap: 9px; }
+
+.avatar {
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: #f8dfe3;
+  color: var(--red-dark);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.content {
+  max-width: 1450px;
+  margin: auto;
+  padding: 26px;
+}
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 19px;
+}
+
+h1 { font-size: 24px; margin: 0 0 6px; }
+
+.welcome p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.today {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 10px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 13px;
+  margin-bottom: 16px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: 0 4px 16px rgba(30,38,55,.025);
+}
+
+.stat {
+  padding: 15px;
+  min-height: 94px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 8px;
+}
+
+.stat strong { font-size: 26px; }
+
+.stat small {
+  display: block;
+  color: var(--green);
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.stat small.alert { color: var(--red); }
+
+.stat-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: var(--red-soft);
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(260px,.9fr);
+  gap: 15px;
+}
+
+.panel { padding: 17px; }
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.panel-title { font-size: 12px; font-weight: 750; }
+
+.panel-sub {
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.link {
+  border: 0;
+  background: none;
+  color: var(--red);
+  font-size: 10px;
+}
+
+.appointment {
+  display: grid;
+  grid-template-columns: 38px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #f0f1f4;
+}
+
+.pet {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #fff1e9;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+
+.appointment b { font-size: 10px; }
+
+.appointment small {
+  font-size: 9px;
+  color: var(--muted);
+}
+
+.appointment time {
+  font-size: 9px;
+  text-align: right;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 4px;
+  border-radius: 12px;
+  background: #eaf6ef;
+  color: #247c57;
+  padding: 3px 7px;
+  font-size: 8px;
+}
+
+.month-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 12px;
+}
+
+.month-row button {
+  width: 24px;
+  height: 23px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+
+.week,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.week {
+  font-size: 8px;
+  color: #9ba1ad;
+  margin-bottom: 7px;
+}
+
+.days button {
+  height: 28px;
+  width: 28px;
+  margin: auto;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 9px;
+}
+
+.days button.current {
+  background: var(--red);
+  color: white;
+}
+
+.days button.muted { color: #c4c8d0; }
+
+.legend {
+  text-align: center;
+  color: var(--muted);
+  font-size: 8px;
+  margin-top: 12px;
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.patient,
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 0;
+  border-top: 1px solid #f0f1f4;
+}
+
+.patient .pet {
+  width: 30px;
+  height: 30px;
+  font-size: 16px;
+}
+
+.patient-info { flex: 1; }
+
+.patient-info b,
+.activity b {
+  display: block;
+  font-size: 10px;
+}
+
+.patient-info small,
+.activity small {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.species {
+  font-size: 8px;
+  color: var(--red);
+  background: var(--red-soft);
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.activity-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #f3f4f7;
+  display: grid;
+  place-items: center;
+}
+
+.mobile-menu { display: none; }
+
+@media(max-width:950px) {
+  .app { grid-template-columns:190px minmax(0,1fr); }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:680px) {
+  .app { grid-template-columns:1fr; }
+  .sidebar { display:none; }
+  .content { padding:18px 12px; }
+  .welcome { flex-direction:column; align-items:flex-start; }
+  .columns,.bottom { grid-template-columns:1fr; }
+  .stats { gap:8px; }
+  .stat { padding:11px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark">✚</span>
+    Animal Planet
+  </div>
+
+  <div class="nav-caption">MENU PRINCIPAL</div>
+
+  <nav>
+    <button class="nav active">⌂ Painel inicial</button>
+    <button class="nav">🐾 Animais</button>
+    <button class="nav">▣ Consultas</button>
+    <button class="nav">▦ Agenda</button>
+    <button class="nav">♡ Prontuários</button>
+    <button class="nav">♧ Equipe veterinária</button>
+    <button class="nav">▤ Relatórios</button>
+  </nav>
+
+  <div class="nav-caption">ADMINISTRAÇÃO</div>
+
+  <nav>
+    <button class="nav">⚙ Configurações</button>
+  </nav>
+
+  <div class="help">
+    <strong>Precisa de ajuda?</strong>
+    <p>Consulte as orientações do Animal Planet.</p>
+    <button onclick="alert('Entre em contato com o suporte.')">
+      Central de ajuda
+    </button>
+  </div>
+</aside>
+
+<main>
+
+<header class="topbar">
+  <div class="crumb">Animal Planet / Painel inicial</div>
+  <div class="top-right">
+    <div class="profile">
+      <div class="avatar">AP</div>
+      <div>
+        <b>Administrador</b>
+        <small>Clínica veterinária</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+
+  <div class="welcome">
+    <div>
+      <h1>Painel inicial</h1>
+      <p>Olá! Bem-vindo ao resumo da sua clínica veterinária.</p>
+    </div>
+    <div class="today" id="today">Hoje</div>
+  </div>
+
+  <div class="stats">
+
+    <div class="card stat">
+      <div>
+        <label>Animais cadastrados</label>
+        <strong>248</strong>
+        <small>12 novos neste mês</small>
+      </div>
+      <div class="stat-icon">🐾</div>
+    </div>
+
+    <div class="card stat">
+      <div>
+        <label>Consultas de hoje</label>
+        <strong>18</strong>
+        <small>6 atendimentos concluídos</small>
+      </div>
+      <div class="stat-icon">🩺</div>
+    </div>
+
+    <div class="card stat">
+      <div>
+        <label>Veterinários ativos</label>
+        <strong>05</strong>
+        <small>Equipe disponível</small>
+      </div>
+      <div class="stat-icon">👩‍⚕️</div>
+    </div>
+
+    <div class="card stat">
+      <div>
+        <label>Pendências</label>
+        <strong>07</strong>
+        <small class="alert">Itens para revisar</small>
+      </div>
+      <div class="stat-icon">📋</div>
+    </div>
+
+  </div>
+
+  <div class="columns">
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Próximas consultas</div>
+          <div class="panel-sub">Próximos atendimentos</div>
+        </div>
+        <button class="link" onclick="alert('Lista de consultas')">
+          Ver todas →
+        </button>
+      </div>
+
+      <div class="appointment">
+        <div class="pet">🐶</div>
+        <div>
+          <b>Thor · Golden Retriever</b>
+          <small>Tutor(a): Mariana Costa</small><br>
+          <span class="status">Confirmada</span>
+        </div>
+        <time>09:00<br>Hoje</time>
+      </div>
+
+      <div class="appointment">
+        <div class="pet">🐱</div>
+        <div>
+          <b>Luna · Gato Persa</b>
+          <small>Tutor(a): Pedro Alves</small><br>
+          <span class="status">Confirmada</span>
+        </div>
+        <time>10:30<br>Hoje</time>
+      </div>
+
+      <div class="appointment">
+        <div class="pet">🐕</div>
+        <div>
+          <b>Bob · Shih-tzu</b>
+          <small>Tutor(a): Ana Souza</small><br>
+          <span class="status">Aguardando</span>
+        </div>
+        <time>11:15<br>Hoje</time>
+      </div>
+
+      <div class="appointment">
+        <div class="pet">🐰</div>
+        <div>
+          <b>Pipoca · Coelho</b>
+          <small>Tutor(a): Lucas Lima</small><br>
+          <span class="status">Confirmada</span>
+        </div>
+        <time>14:00<br>Hoje</time>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Calendário</div>
+          <div class="panel-sub">Agenda de atendimentos</div>
+        </div>
+      </div>
+
+      <div class="month-row">
+        <button onclick="changeMonth(-1)">‹</button>
+        <strong id="month"></strong>
+        <button onclick="changeMonth(1)">›</button>
+      </div>
+
+      <div class="week">
+        <span>DOM</span><span>SEG</span><span>TER</span>
+        <span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
+      </div>
+
+      <div class="days" id="days"></div>
+      <div class="legend">● Dias com consultas agendadas</div>
+    </section>
+
+  </div>
+
+  <div class="bottom">
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div class="panel-title">Animais recentes</div>
+        <button class="link" onclick="alert('Lista de animais')">
+          Ver todos →
+        </button>
+      </div>
+
+      <div class="patient">
+        <div class="pet">🐕</div>
+        <div class="patient-info">
+          <b>Mel</b>
+          <small>Beagle · Cadastrada hoje</small>
+        </div>
+        <span class="species">Cão</span>
+      </div>
+
+      <div class="patient">
+        <div class="pet">🐈</div>
+        <div class="patient-info">
+          <b>Amora</b>
+          <small>Sem raça definida</small>
+        </div>
+        <span class="species">Gato</span>
+      </div>
+
+      <div class="patient">
+        <div class="pet">🐢</div>
+        <div class="patient-info">
+          <b>Jade</b>
+          <small>Jabuti · Cadastro recente</small>
+        </div>
+        <span class="species">Réptil</span>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-head">
+        <div class="panel-title">Atividades recentes</div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">🩺</div>
+        <div>
+          <b>Consulta finalizada</b>
+          <small>Thor recebeu atendimento</small>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">🐾</div>
+        <div>
+          <b>Novo animal cadastrado</b>
+          <small>Mel foi cadastrada</small>
+        </div>
+      </div>
+
+      <div class="activity">
+        <div class="activity-icon">💊</div>
+        <div>
+          <b>Receita registrada</b>
+          <small>Medicação prescrita para Luna</small>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const hoje = new Date();
+
+document.getElementById('today').textContent =
+  '📅 ' + hoje.toLocaleDateString('pt-BR');
+
+let mesAtual = new Date(
+  hoje.getFullYear(),
+  hoje.getMonth(),
+  1
+);
+
+const nomesMeses = [
+  'Janeiro','Fevereiro','Março','Abril',
+  'Maio','Junho','Julho','Agosto',
+  'Setembro','Outubro','Novembro','Dezembro'
+];
+
+function desenharCalendario() {
+  document.getElementById('month').textContent =
+    nomesMeses[mesAtual.getMonth()] +
+    ' ' + mesAtual.getFullYear();
+
+  const grade = document.getElementById('days');
+  grade.innerHTML = '';
+
+  const inicio = new Date(
+    mesAtual.getFullYear(),
+    mesAtual.getMonth(),
+    1
+  ).getDay();
+
+  const total = new Date(
+    mesAtual.getFullYear(),
+    mesAtual.getMonth() + 1,
+    0
+  ).getDate();
+
+  const diasAnterior = new Date(
+    mesAtual.getFullYear(),
+    mesAtual.getMonth(),
+    0
+  ).getDate();
+
+  for (let i = 0; i < 42; i++) {
+    const botao = document.createElement('button');
+    let dia;
+    let fora = false;
+
+    if (i < inicio) {
+      dia = diasAnterior - inicio + i + 1;
+      fora = true;
+    } else if (i >= inicio + total) {
+      dia = i - inicio - total + 1;
+      fora = true;
+    } else {
+      dia = i - inicio + 1;
+    }
+
+    botao.textContent = dia;
+
+    if (fora) botao.classList.add('muted');
+
+    if (
+      !fora &&
+      dia === hoje.getDate() &&
+      mesAtual.getMonth() === hoje.getMonth() &&
+      mesAtual.getFullYear() === hoje.getFullYear()
+    ) {
+      botao.classList.add('current');
+    }
+
+    botao.addEventListener('click', () => {
+      grade.querySelectorAll('button').forEach(item => {
+        item.classList.remove('current');
+      });
+      botao.classList.add('current');
+    });
+
+    grade.appendChild(botao);
+  }
+}
+
+function changeMonth(valor) {
+  mesAtual.setMonth(mesAtual.getMonth() + valor);
+  desenharCalendario();
+}
+
+desenharCalendario();
+
+document.querySelectorAll('.nav').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.nav').forEach(nav => {
+      nav.classList.remove('active');
+    });
+    item.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
