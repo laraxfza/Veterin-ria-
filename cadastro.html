@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar conta | Animal Planet</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body class="pagina-acesso">
+
+<main class="acesso">
+
+    <aside class="acesso-painel">
+        <a href="index.html" class="acesso-logo">
+            🐾 ANIMAL PLANET
+        </a>
+
+        <h2>Cuide melhor da sua clínica veterinária!</h2>
+
+        <p>Organize seus atendimentos e cuide de quem mais importa.</p>
+
+        <ul class="acesso-vantagens">
+            <li>
+                <span class="material-symbols-outlined">description</span>
+                Agendamento de consultas
+            </li>
+
+            <li>
+                <span class="material-symbols-outlined">vaccines</span>
+                Controle de vacinas
+            </li>
+
+            <li>
+                <span class="material-symbols-outlined">verified_user</span>
+                Dados organizados
+            </li>
+        </ul>
+    </aside>
+
+    <section class="acesso-conteudo">
+
+        <a href="index.html" class="acesso-voltar">
+            <span class="material-symbols-outlined">arrow_back</span>
+            Voltar ao início
+        </a>
+
+        <div class="acesso-card">
+
+            <h1>Criar conta</h1>
+            <p class="acesso-subtitulo">
+                Cadastre sua clínica gratuitamente.
+            </p>
+
+            <form class="acesso-form">
+
+                <label for="nome">Nome da clínica</label>
+                <input type="text" id="nome" name="nome"
+                    placeholder="Nome da clínica" required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email"
+                    placeholder="seu@email.com" required>
+
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone"
+                    placeholder="(00) 00000-0000" required>
+
+                <label for="tipo">Tipo de atendimento</label>
+                <select id="tipo" name="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="consultas">Consultas</option>
+                    <option value="vacinas">Vacinação</option>
+                    <option value="cirurgias">Cirurgias</option>
+                    <option value="todos">Todos os atendimentos</option>
+                </select>
+
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha"
+                    placeholder="Mínimo de 8 caracteres"
+                    minlength="8" autocomplete="new-password" required>
+
+                <label for="confirmar-senha">Confirmar senha</label>
+                <input type="password" id="confirmar-senha"
+                    name="confirmar-senha"
+                    placeholder="Digite a senha novamente"
+                    minlength="8" autocomplete="new-password" required>
+
+                <label class="checkbox">
+                    <input type="checkbox" id="termos" required>
+                    Li e aceito os <a href="#">Termos de Uso</a>
+                </label>
+
+                <button type="submit" class="btn btn-primario btn-grande">
+                    Criar conta
+                </button>
+
+            </form>
+
+            <p class="acesso-trocar">
+                Já tem conta? <a href="login.html">Entrar</a>
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+<script src="script-login.js"></script>
+</body>
+</html>
