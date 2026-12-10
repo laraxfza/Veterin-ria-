@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Animal Planet</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="auth-body">
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-topo">
+                <a href="index.html" class="auth-logo">
+                    <img src="assents/logo.png" alt="Animal Planet">
+                </a>
+                <h1>Bem-vindo de volta!</h1>
+                <p>Acesse sua conta para gerenciar atendimentos ou acompanhar seu pet.</p>
+            </div>
+
+            <form id="form-login" class="auth-form">
+                <div class="campo-auth">
+                    <label for="login-email">E-mail</label>
+                    <input type="email" id="login-email" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="login-senha">Senha</label>
+                    <input type="password" id="login-senha" placeholder="Digite sua senha" required>
+                </div>
+
+                <button type="submit" class="auth-botao">Entrar</button>
+            </form>
+
+            <div class="auth-divisor">
+                <span>ou</span>
+            </div>
+
+            <p class="auth-rodape">
+                Ainda não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- É AQUI NO FINAL DO LOGIN.HTML QUE O JAVASCRIPT FICA -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const formLogin = document.getElementById("form-login");
+
+            formLogin.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const emailDigitado = document.getElementById("login-email").value.trim();
+                const senhaDigitada = document.getElementById("login-senha").value;
+
+                // Procura o usuário na lista cadastrada
+                const listaUsuarios = JSON.parse(localStorage.getItem("animalPlanetUsuariosLista")) || [];
+                const encontrado = listaUsuarios.find(u => u.email.toLowerCase() === emailDigitado.toLowerCase());
+
+                if (encontrado) {
+                    if (encontrado.senha && encontrado.senha !== senhaDigitada) {
+                        alert("Senha incorreta. Tente novamente.");
+                        return;
+                    }
+
+                    // Salva quem está logado agora
+                    localStorage.setItem("animalPlanetUsuario", JSON.stringify(encontrado));
+
+                    // Envia para a página exata da função dele
+                    const rotas = {
+                        "cliente": "cliente.html",
+                        "veterinario": "veterinario.html",
+                        "recepcionista": "recepcao.html",
+                        "administrador": "admin.html"
+                    };
+                    window.location.href = rotas[encontrado.tipo] || "cliente.html";
+                } else {
+                    alert("E-mail não encontrado. Crie uma conta primeiro na tela de cadastro.");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
