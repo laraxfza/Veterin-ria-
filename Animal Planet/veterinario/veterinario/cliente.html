@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Cliente | Animal Planet</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="vet-body">
+
+    <div class="vet-layout">
+
+        <!-- BARRA LATERAL DO CLIENTE -->
+        <aside class="vet-sidebar">
+            <div class="vet-sidebar-topo">
+                <a href="cliente.html" class="vet-logo">
+                    <img src="assents/logo.png" alt="Animal Planet">
+                </a>
+                <span class="vet-badge-perfil" style="background: #e0f2fe; color: #0369a1;">Portal do Tutor</span>
+            </div>
+
+            <nav class="vet-menu">
+                <a href="#inicio" class="vet-menu-item ativo" data-aba="cli-inicio">
+                    <span class="material-symbols-outlined">home</span>
+                    Início
+                </a>
+                <a href="#meus-pets" class="vet-menu-item" data-aba="cli-pets">
+                    <span class="material-symbols-outlined">pets</span>
+                    Meus Pets
+                </a>
+                <a href="#agendar" class="vet-menu-item" data-aba="cli-consultas">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    Minhas Consultas
+                </a>
+                <a href="#vacinas-receitas" class="vet-menu-item" data-aba="cli-documentos">
+                    <span class="material-symbols-outlined">vaccines</span>
+                    Vacinas & Receitas
+                </a>
+            </nav>
+
+            <div class="vet-sidebar-rodape">
+                <a href="login.html" id="btn-sair-cliente" class="vet-btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair da conta
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL DO CLIENTE -->
+        <main class="vet-main">
+
+            <!-- TOPO -->
+            <header class="vet-topbar">
+                <div>
+                    <span class="hero-etiqueta" style="margin-bottom: 8px;">
+                        Portal do Cliente • Clínica Animal Planet
+                    </span>
+                    <h1 class="vet-boas-vindas">
+                        Olá, <span id="cliente-nome">Tutor(a)</span>!
+                    </h1>
+                    <p class="vet-subtitulo" id="cliente-subtitulo">
+                        Acompanhe a saúde dos seus pets, vacinas e agendamentos na clínica.
+                    </p>
+                </div>
+
+                <div class="vet-topbar-acoes">
+                    <button type="button" class="btn btn-contorno" id="btn-abrir-novo-pet">
+                        <span class="material-symbols-outlined">pets</span>
+                        Cadastrar Pet
+                    </button>
+                    <button type="button" class="btn btn-primario" id="btn-abrir-agendar-consulta">
+                        <span class="material-symbols-outlined">event_available</span>
+                        Agendar Consulta
+                    </button>
+                </div>
+            </header>
+
+            <!-- ========================================
+                 ABA 1: INÍCIO DO CLIENTE
+            ======================================== -->
+            <div class="vet-aba-conteudo ativa" id="cli-inicio">
+                <section class="vet-kpis">
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone azul">
+                            <span class="material-symbols-outlined">pets</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Meus Pets</span>
+                            <strong class="vet-kpi-valor" id="kpi-cli-pets">1</strong>
+                            <small class="vet-kpi-info">Cadastrados no perfil</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone verde">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Consultas Agendadas</span>
+                            <strong class="vet-kpi-valor" id="kpi-cli-consultas">1</strong>
+                            <small class="vet-kpi-info">Na Clínica Animal Planet</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone laranja">
+                            <span class="material-symbols-outlined">vaccines</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Vacinas Registradas</span>
+                            <strong class="vet-kpi-valor" id="kpi-cli-vacinas">2</strong>
+                            <small class="vet-kpi-info">Carteira digital atualizada</small>
+                        </div>
+                    </article>
+                </section>
+
+                <div class="vet-grid-conteudo">
+                    <!-- PRÓXIMAS CONSULTAS -->
+                    <section class="vet-card">
+                        <div class="vet-card-header">
+                            <div>
+                                <h2>Meus Agendamentos</h2>
+                                <p>Consultas e retornos marcados para seus pets</p>
+                            </div>
+                            <button type="button" class="vet-btn-acao" onclick="document.getElementById('btn-abrir-agendar-consulta').click()">
+                                + Novo Horário
+                            </button>
+                        </div>
+
+                        <div class="vet-tabela-wrapper">
+                            <table class="vet-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Pet</th>
+                                        <th>Horário</th>
+                                        <th>Motivo</th>
+                                        <th>Status</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-cli-consultas-resumo"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- LEMBRETES PARA O TUTOR -->
+                    <aside class="vet-coluna-lateral">
+                        <section class="vet-card">
+                            <div class="vet-card-header">
+                                <h2>Lembretes de Cuidado</h2>
+                            </div>
+                            <ul class="vet-lista-alertas">
+                                <li class="vet-alerta-item">
+                                    <span class="material-symbols-outlined">vaccines</span>
+                                    <div>
+                                        <strong>Vermifugação Trimestral</strong>
+                                        <p>Mantenha o vermífugo dos seus pets sempre em dia.</p>
+                                    </div>
+                                </li>
+                                <li class="vet-alerta-item">
+                                    <span class="material-symbols-outlined">schedule</span>
+                                    <div>
+                                        <strong>Chegue 10 min antes</strong>
+                                        <p>Para consultas agendadas, apresente-se na recepção.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 ABA 2: MEUS PETS
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="cli-pets">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Meus Pets Cadastrados</h2>
+                            <p>Gerencie os dados dos seus animais de estimação</p>
+                        </div>
+                        <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-abrir-novo-pet').click()">
+                            <span class="material-symbols-outlined">add</span>
+                            Adicionar Pet
+                        </button>
+                    </div>
+
+                    <div class="vet-lista-resultados" id="lista-meus-pets" style="max-height: none;"></div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 3: MINHAS CONSULTAS
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="cli-consultas">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Histórico e Agendamentos</h2>
+                            <p>Veja suas consultas marcadas ou cancele se precisar</p>
+                        </div>
+                        <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-abrir-agendar-consulta').click()">
+                            <span class="material-symbols-outlined">add</span>
+                            Agendar Consulta
+                        </button>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Pet</th>
+                                    <th>Horário</th>
+                                    <th>Motivo</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-cli-consultas-completa"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 4: VACINAS & RECEITAS
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="cli-documentos">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Carteira de Vacinas & Receitas</h2>
+                            <p>Documentos clínicos emitidos pelos veterinários da clínica</p>
+                        </div>
+                        <span class="vet-tag-data">Acesso exclusivo do tutor</span>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Pet</th>
+                                    <th>Documento / Vacina</th>
+                                    <th>Data</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-cli-documentos"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL: CADASTRAR NOVO PET -->
+    <div class="vet-modal-overlay" id="modal-cli-novo-pet">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Cadastrar Novo Pet</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-cli-novo-pet">✕</button>
+            </div>
+
+            <form id="form-cli-novo-pet" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="cli-pet-nome">Nome do Pet</label>
+                        <input type="text" id="cli-pet-nome" placeholder="Ex: Toby" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="cli-pet-especie">Espécie e Raça</label>
+                        <input type="text" id="cli-pet-especie" placeholder="Ex: Cão • Shih-tzu" required>
+                    </div>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="cli-pet-idade">Idade</label>
+                        <input type="text" id="cli-pet-idade" placeholder="Ex: 2 anos" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="cli-pet-peso">Peso aproximado</label>
+                        <input type="text" id="cli-pet-peso" placeholder="Ex: 6,5 kg" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-botao">Salvar Pet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: AGENDAR CONSULTA -->
+    <div class="vet-modal-overlay" id="modal-cli-agendar">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Agendar Consulta na Clínica</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-cli-agendar">✕</button>
+            </div>
+
+            <form id="form-cli-agendar" class="auth-form">
+                <div class="campo-auth">
+                    <label for="cli-ag-pet">Selecione o Pet</label>
+                    <select id="cli-ag-pet" required></select>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="cli-ag-horario">Horário desejado</label>
+                        <input type="time" id="cli-ag-horario" value="16:30" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="cli-ag-tipo">Tipo de Atendimento</label>
+                        <select id="cli-ag-tipo">
+                            <option value="Consulta de rotina">Consulta de rotina</option>
+                            <option value="Aplicação de Vacina">Aplicação de Vacina</option>
+                            <option value="Retorno / Avaliação">Retorno / Avaliação</option>
+                            <option value="Exames Laboratoriais">Exames Laboratoriais</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="cli-ag-obs">Observação / Sintomas (opcional)</label>
+                    <input type="text" id="cli-ag-obs" placeholder="Ex: Check-up anual ou reforço de vacina">
+                </div>
+
+                <button type="submit" class="auth-botao">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: VER COMPROVANTE / RECEITA -->
+    <div class="vet-modal-overlay" id="modal-cli-documento">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3 id="cli-doc-titulo">Documento Clínico</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-cli-documento">✕</button>
+            </div>
+            <div id="cli-doc-conteudo" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:18px; font-size:14px; line-height:1.7; color:#263445;"></div>
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button type="button" class="btn btn-contorno" style="flex:1; justify-content:center;" onclick="window.print()">
+                    Imprimir
+                </button>
+                <button type="button" class="btn btn-primario" style="flex:1; justify-content:center;" data-fechar-btn="modal-cli-documento">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const usuario = JSON.parse(localStorage.getItem("animalPlanetUsuario")) || {
+                nome: "Tutor(a)",
+                email: "tutor@animalplanet.com",
+                tipo: "cliente"
+            };
+
+            document.getElementById("cliente-nome").textContent = usuario.nome;
+
+            document.getElementById("btn-sair-cliente").addEventListener("click", function (e) {
+                e.preventDefault();
+                window.location.href = "login.html";
+            });
+
+            // Persistência específica do cliente + integração com a agenda do veterinário
+            const CLI_STORAGE_KEY = "animalPlanetCliente_" + (usuario.email || "padrao");
+            const VET_STORAGE_KEY = "animalPlanetPainelVet_v1";
+
+            const dadosClientePadrao = {
+                pets: [
+                    { id: "pet-1", nome: "Pipoca", especie: "Cão • Spitz Alemão", idade: "2 anos", peso: "4,5 kg" }
+                ],
+                consultas: [
+                    { id: "cli-ag-1", pet: "Pipoca", especie: "Cão • Spitz Alemão", horario: "17:00", motivo: "Consulta de rotina", status: "agendado" }
+                ],
+                documentos: [
+                    { id: "doc-1", pet: "Pipoca", titulo: "Vacina V10 Polivalente (Dose Anual)", data: "15/08/2026", status: "Aplicada", detalhes: "Imunização realizada na Clínica Animal Planet • Lote #7741 • Próximo reforço em Ago/2027." },
+                    { id: "doc-2", pet: "Pipoca", titulo: "Receita — Suplemento Vitamínico", data: "15/08/2026", status: "Disponível", detalhes: "Administrar 1 comprimido mastigável ao dia durante 30 dias." }
+                ]
+            };
+
+            let estadoCli = JSON.parse(localStorage.getItem(CLI_STORAGE_KEY)) || dadosClientePadrao;
+
+            function salvarEstadoCliente() {
+                localStorage.setItem(CLI_STORAGE_KEY, JSON.stringify(estadoCli));
+            }
+
+            // Navegação entre abas do menu lateral
+            const itensMenu = document.querySelectorAll(".vet-menu-item");
+            const abasConteudo = document.querySelectorAll(".vet-aba-conteudo");
+
+            itensMenu.forEach(item => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    itensMenu.forEach(el => el.classList.remove("ativo"));
+                    this.classList.add("ativo");
+
+                    abasConteudo.forEach(aba => aba.classList.remove("ativa"));
+                    document.getElementById(this.dataset.aba).classList.add("ativa");
+                });
+            });
+
+            // Renderização das telas do cliente
+            function renderizarCliente() {
+                document.getElementById("kpi-cli-pets").textContent = estadoCli.pets.length;
+                document.getElementById("kpi-cli-consultas").textContent = estadoCli.consultas.length;
+                document.getElementById("kpi-cli-vacinas").textContent = estadoCli.documentos.length;
+
+                // Lista de Meus Pets
+                const listaPets = document.getElementById("lista-meus-pets");
+                listaPets.innerHTML = estadoCli.pets.map(p => `
+                    <div class="vet-resultado-item">
+                        <div>
+                            <strong>${p.nome} <span style="font-weight:500; color:#64748b; font-size:13px;">(${p.especie})</span></strong>
+                            <p style="font-size:13px; color:#263445; margin-top:4px;">Idade: <strong>${p.idade}</strong> • Peso: <strong>${p.peso}</strong></p>
+                        </div>
+                        <button type="button" class="vet-btn-acao" onclick="abrirAgendamentoParaPet('${p.nome}')">
+                            Agendar Consulta
+                        </button>
+                    </div>
+                `).join("");
+
+                // Select de pets no modal de agendamento
+                const selectPet = document.getElementById("cli-ag-pet");
+                selectPet.innerHTML = estadoCli.pets.map(p => `<option value="${p.nome}">${p.nome} (${p.especie})</option>`).join("");
+
+                // Tabelas de Consultas
+                const htmlConsultas = estadoCli.consultas.length === 0
+                    ? `<tr><td colspan="5" style="text-align:center; color:#64748b; padding:20px;">Nenhuma consulta agendada.</td></tr>`
+                    : estadoCli.consultas.map(c => `
+                        <tr>
+                            <td><strong>${c.pet}</strong></td>
+                            <td>${c.horario}</td>
+                            <td>${c.motivo}</td>
+                            <td><span class="status-badge agendado">Confirmado</span></td>
+                            <td>
+                                <button type="button" class="vet-btn-acao secundario btn-cancelar-cli-consulta" data-id="${c.id}">
+                                    Cancelar
+                                </button>
+                            </td>
+                        </tr>
+                    `).join("");
+
+                document.getElementById("tbody-cli-consultas-resumo").innerHTML = htmlConsultas;
+                document.getElementById("tbody-cli-consultas-completa").innerHTML = htmlConsultas;
+
+                // Tabela de Vacinas & Receitas
+                document.getElementById("tbody-cli-documentos").innerHTML = estadoCli.documentos.map(d => `
+                    <tr>
+                        <td><strong>${d.pet}</strong></td>
+                        <td>${d.titulo}</td>
+                        <td>${d.data}</td>
+                        <td><span class="status-badge concluido">${d.status}</span></td>
+                        <td>
+                            <button type="button" class="vet-btn-acao secundario btn-ver-cli-doc" data-id="${d.id}">
+                                Visualizar
+                            </button>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            renderizarCliente();
+
+            // Controle de Modais
+            function abrirModal(id) {
+                document.getElementById(id).classList.add("ativo");
+            }
+
+            window.abrirAgendamentoParaPet = function (nomePet) {
+                document.getElementById("cli-ag-pet").value = nomePet;
+                abrirModal("modal-cli-agendar");
+            };
+
+            document.getElementById("btn-abrir-novo-pet").addEventListener("click", () => abrirModal("modal-cli-novo-pet"));
+            document.getElementById("btn-abrir-agendar-consulta").addEventListener("click", () => abrirModal("modal-cli-agendar"));
+
+            document.querySelectorAll(".vet-modal-fechar, [data-fechar-btn]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const alvo = btn.dataset.fechar || btn.dataset.fecharBtn;
+                    if (alvo) document.getElementById(alvo).classList.remove("ativo");
+                });
+            });
+
+            // Salvar Novo Pet
+            document.getElementById("form-cli-novo-pet").addEventListener("submit", function (e) {
+                e.preventDefault();
+                estadoCli.pets.push({
+                    id: "pet-" + Date.now(),
+                    nome: document.getElementById("cli-pet-nome").value.trim(),
+                    especie: document.getElementById("cli-pet-especie").value.trim(),
+                    idade: document.getElementById("cli-pet-idade").value.trim(),
+                    peso: document.getElementById("cli-pet-peso").value.trim()
+                });
+                salvarEstadoCliente();
+                renderizarCliente();
+                this.reset();
+                document.getElementById("modal-cli-novo-pet").classList.remove("ativo");
+            });
+
+            // Agendar Consulta (salva no cliente E envia direto para a agenda do veterinário!)
+            document.getElementById("form-cli-agendar").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const nomePet = document.getElementById("cli-ag-pet").value;
+                const petObj = estadoCli.pets.find(p => p.nome === nomePet) || { especie: "Pet" };
+                const horario = document.getElementById("cli-ag-horario").value;
+                const tipo = document.getElementById("cli-ag-tipo").value;
+                const obs = document.getElementById("cli-ag-obs").value.trim();
+                const motivoFinal = obs ? `${tipo} (${obs})` : tipo;
+
+                const novaConsultaId = "cli-ag-" + Date.now();
+                estadoCli.consultas.unshift({
+                    id: novaConsultaId,
+                    pet: nomePet,
+                    especie: petObj.especie,
+                    horario: horario,
+                    motivo: motivoFinal,
+                    status: "agendado"
+                });
+                salvarEstadoCliente();
+
+                // Integração automática com o painel do veterinário
+                const painelVet = JSON.parse(localStorage.getItem(VET_STORAGE_KEY));
+                if (painelVet && Array.isArray(painelVet.agendamentos)) {
+                    painelVet.agendamentos.unshift({
+                        id: novaConsultaId,
+                        horario: horario,
+                        pet: nomePet,
+                        especie: petObj.especie,
+                        tutor: usuario.nome,
+                        motivo: motivoFinal,
+                        status: "agendado"
+                    });
+                    localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(painelVet));
+                }
+
+                renderizarCliente();
+                this.reset();
+                document.getElementById("modal-cli-agendar").classList.remove("ativo");
+                alert("Consulta agendada com sucesso! Ela já está visível para o veterinário da clínica.");
+            });
+
+            // Cancelar consulta e visualizar documentos
+            document.body.addEventListener("click", function (e) {
+                const btnCancelar = e.target.closest(".btn-cancelar-cli-consulta");
+                if (btnCancelar) {
+                    const id = btnCancelar.dataset.id;
+                    if (confirm("Deseja cancelar este agendamento?")) {
+                        estadoCli.consultas = estadoCli.consultas.filter(c => c.id !== id);
+                        salvarEstadoCliente();
+                        renderizarCliente();
+                    }
+                    return;
+                }
+
+                const btnDoc = e.target.closest(".btn-ver-cli-doc");
+                if (btnDoc) {
+                    const doc = estadoCli.documentos.find(d => d.id === btnDoc.dataset.id);
+                    if (doc) {
+                        document.getElementById("cli-doc-titulo").textContent = doc.titulo;
+                        document.getElementById("cli-doc-conteudo").innerHTML = `
+                            <p><strong>Paciente:</strong> ${doc.pet} &nbsp;|&nbsp; <strong>Tutor(a):</strong> ${usuario.nome}</p>
+                            <p><strong>Data:</strong> ${doc.data} &nbsp;|&nbsp; <strong>Status:</strong> ${doc.status}</p>
+                            <hr style="border:none; border-top:1px solid var(--cor-borda); margin:12px 0;">
+                            <p>${doc.detalhes}</p>
+                        `;
+                        abrirModal("modal-cli-documento");
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

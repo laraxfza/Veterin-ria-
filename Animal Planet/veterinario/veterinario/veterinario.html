@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Veterinário | Animal Planet</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Fonte e Ícones do projeto -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="vet-body">
+
+    <div class="vet-layout">
+
+        <!-- BARRA LATERAL -->
+        <aside class="vet-sidebar">
+            <div class="vet-sidebar-topo">
+                <a href="veterinario.html" class="vet-logo">
+                    <img src="assents/logo.png" alt="Animal Planet">
+                </a>
+                <span class="vet-badge-perfil">Área Clínica</span>
+            </div>
+
+            <nav class="vet-menu">
+                <a href="#inicio" class="vet-menu-item ativo" data-aba="aba-inicio">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    Início
+                </a>
+                <a href="#agenda" class="vet-menu-item" data-aba="aba-agenda">
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    Agenda de Hoje
+                </a>
+                <a href="#pacientes" class="vet-menu-item" data-aba="aba-pacientes">
+                    <span class="material-symbols-outlined">pets</span>
+                    Pacientes & Prontuários
+                </a>
+                <a href="#vacinas" class="vet-menu-item" data-aba="aba-vacinas">
+                    <span class="material-symbols-outlined">vaccines</span>
+                    Vacinas e Exames
+                </a>
+                <a href="#medicamentos" class="vet-menu-item" data-aba="aba-medicamentos">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    Medicamentos
+                </a>
+            </nav>
+
+            <div class="vet-sidebar-rodape" style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" id="btn-resetar-dados" class="vet-btn-acao secundario" style="width: 100%; justify-content: center; font-size: 12px;">
+                    Restaurar Dados Padrão
+                </button>
+                <a href="login.html" id="btn-sair" class="vet-btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair da conta
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="vet-main">
+
+            <!-- TOPO DO PAINEL (FIXO EM TODAS AS ABAS) -->
+            <header class="vet-topbar">
+                <div>
+                    <span class="hero-etiqueta" style="margin-bottom: 8px;">
+                        Plantão ativo • Clínica Animal Planet
+                    </span>
+                    <h1 class="vet-boas-vindas">
+                        Olá, <span id="vet-nome">Dr(a). Veterinário(a)</span>!
+                    </h1>
+                    <p class="vet-subtitulo" id="vet-subtitulo-pagina">
+                        Confira sua agenda de atendimentos e o status dos pacientes de hoje.
+                    </p>
+                </div>
+
+                <div class="vet-topbar-acoes">
+                    <button type="button" class="btn btn-contorno" id="btn-abrir-busca">
+                        <span class="material-symbols-outlined">search</span>
+                        Buscar Pet
+                    </button>
+                    <button type="button" class="btn btn-primario" id="btn-abrir-atendimento">
+                        <span class="material-symbols-outlined">add_circle</span>
+                        Novo Atendimento
+                    </button>
+                </div>
+            </header>
+
+            <!-- ========================================
+                 ABA 1: INÍCIO (VISÃO GERAL)
+            ======================================== -->
+            <div class="vet-aba-conteudo ativa" id="aba-inicio">
+                <!-- CARDS DE RESUMO (KPIs) -->
+                <section class="vet-kpis">
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone verde">
+                            <span class="material-symbols-outlined">event_available</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Consultas Hoje</span>
+                            <strong class="vet-kpi-valor" id="kpi-consultas">4</strong>
+                            <small class="vet-kpi-info" id="kpi-consultas-info">1 concluída • 3 restantes</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone azul">
+                            <span class="material-symbols-outlined">hourglass_top</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Na Sala de Espera</span>
+                            <strong class="vet-kpi-valor" id="kpi-espera">1</strong>
+                            <small class="vet-kpi-info" id="kpi-espera-info">Próximo: Thor</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone laranja">
+                            <span class="material-symbols-outlined">vaccines</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Retornos / Vacinas</span>
+                            <strong class="vet-kpi-valor" id="kpi-vacinas">5</strong>
+                            <small class="vet-kpi-info">Agendados para a tarde</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone verde">
+                            <span class="material-symbols-outlined">monitoring</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Em Observação</span>
+                            <strong class="vet-kpi-valor">1</strong>
+                            <small class="vet-kpi-info">Luna (Pós-operatório)</small>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- GRADE PRINCIPAL: AGENDA + ALERTAS -->
+                <div class="vet-grid-conteudo">
+
+                    <!-- TABELA DE CONSULTAS DO DIA -->
+                    <section class="vet-card" id="agenda-dia">
+                        <div class="vet-card-header">
+                            <div>
+                                <h2>Agenda de Consultas — Hoje</h2>
+                                <p>Atendimentos organizados por horário de chegada</p>
+                            </div>
+                            <span class="vet-tag-data">Quinta-feira, 10 Dez</span>
+                        </div>
+
+                        <div class="vet-tabela-wrapper">
+                            <table class="vet-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Horário</th>
+                                        <th>Paciente / Espécie</th>
+                                        <th>Tutor(a)</th>
+                                        <th>Motivo</th>
+                                        <th>Status</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-agenda-principal"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- COLUNA LATERAL DE ATALHOS E ALERTAS -->
+                    <aside class="vet-coluna-lateral">
+                        <section class="vet-card">
+                            <div class="vet-card-header">
+                                <h2>Alertas Clínicos</h2>
+                                <button type="button" class="vet-btn-acao secundario" id="btn-novo-alerta" style="padding: 6px 10px; font-size: 12px;">
+                                    + Alerta
+                                </button>
+                            </div>
+
+                            <ul class="vet-lista-alertas" id="lista-alertas-clinicos"></ul>
+                        </section>
+
+                        <section class="vet-card">
+                            <div class="vet-card-header">
+                                <h2>Acesso Rápido</h2>
+                            </div>
+
+                            <div class="vet-atalhos">
+                                <button type="button" class="vet-atalho-btn" id="btn-abrir-receita">
+                                    <span class="material-symbols-outlined">prescriptions</span>
+                                    Emitir Receita
+                                </button>
+                                <button type="button" class="vet-atalho-btn" id="btn-abrir-exame">
+                                    <span class="material-symbols-outlined">biotech</span>
+                                    Solicitar Exame
+                                </button>
+                                <button type="button" class="vet-atalho-btn" id="btn-abrir-vacina">
+                                    <span class="material-symbols-outlined">vaccines</span>
+                                    Registrar Vacina
+                                </button>
+                            </div>
+                        </section>
+                    </aside>
+
+                </div>
+            </div>
+
+            <!-- ========================================
+                 ABA 2: AGENDA DE HOJE (EXPANDIDA)
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="aba-agenda">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Agenda Completa do Dia</h2>
+                            <p>Gerencie os horários, status de chegada e atendimentos</p>
+                        </div>
+                        <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-abrir-atendimento').click()">
+                            <span class="material-symbols-outlined">add</span>
+                            Agendar Horário
+                        </button>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Paciente / Espécie</th>
+                                    <th>Tutor(a)</th>
+                                    <th>Motivo</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-agenda-aba"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 3: PACIENTES & PRONTUÁRIOS
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="aba-pacientes">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Pacientes & Prontuários</h2>
+                            <p>Histórico clínico, peso, idade e dados dos tutores</p>
+                        </div>
+                        <div class="campo-auth" style="min-width: 260px;">
+                            <input type="text" id="filtro-aba-pacientes" placeholder="Filtrar paciente ou tutor...">
+                        </div>
+                    </div>
+
+                    <div class="vet-lista-resultados" id="lista-aba-pacientes" style="max-height: none;"></div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 4: VACINAS E EXAMES
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="aba-vacinas">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Controle de Vacinas e Exames</h2>
+                            <p>Acompanhamento de imunizações e laudos laboratoriais</p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" class="btn btn-contorno" onclick="document.getElementById('btn-abrir-exame').click()">
+                                + Exame
+                            </button>
+                            <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-abrir-vacina').click()">
+                                + Vacina
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Paciente</th>
+                                    <th>Procedimento / Exame</th>
+                                    <th>Data</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-vacinas-exames"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 5: MEDICAMENTOS (ESTOQUE)
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="aba-medicamentos">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Farmácia & Estoque de Medicamentos</h2>
+                            <p>Controle de insumos clínicos, analgésicos e vacinas</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <span class="vet-tag-data" id="contador-itens-estoque">4 itens monitorados</span>
+                            <button type="button" class="btn btn-primario" id="btn-abrir-novo-medicamento">
+                                <span class="material-symbols-outlined">add</span>
+                                Novo Medicamento
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Medicamento / Insumo</th>
+                                    <th>Categoria</th>
+                                    <th>Quantidade</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-medicamentos"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ========================================
+         MODAL 1: BUSCAR PET
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-buscar-pet">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Buscar Paciente / Prontuário</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-buscar-pet">✕</button>
+            </div>
+            <div class="campo-auth" style="margin-bottom: 18px;">
+                <input type="text" id="input-pesquisa-pet" placeholder="Digite o nome do pet, raça ou tutor(a)...">
+            </div>
+            <div class="vet-lista-resultados" id="lista-resultados-pets"></div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 2: NOVO ATENDIMENTO
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-novo-atendimento">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Novo Atendimento Clínico</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-novo-atendimento">✕</button>
+            </div>
+            <form id="form-novo-atendimento" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="novo-pet-nome">Nome do Pet</label>
+                        <input type="text" id="novo-pet-nome" placeholder="Ex: Rex" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="novo-pet-especie">Espécie / Raça</label>
+                        <input type="text" id="novo-pet-especie" placeholder="Ex: Cão • Poodle" required>
+                    </div>
+                </div>
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="novo-pet-tutor">Nome do Tutor(a)</label>
+                        <input type="text" id="novo-pet-tutor" placeholder="Ex: João Mendes" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="novo-pet-horario">Horário</label>
+                        <input type="time" id="novo-pet-horario" value="16:30" required>
+                    </div>
+                </div>
+                <div class="campo-auth">
+                    <label for="novo-pet-motivo">Motivo da Consulta / Queixa</label>
+                    <input type="text" id="novo-pet-motivo" placeholder="Ex: Avaliação clínica, vacina, retorno..." required>
+                </div>
+                <div class="campo-auth">
+                    <label for="novo-pet-status">Status Inicial</label>
+                    <select id="novo-pet-status">
+                        <option value="esperando">Aguardando na recepção</option>
+                        <option value="agendado">Confirmado (Agendado)</option>
+                    </select>
+                </div>
+                <button type="submit" class="auth-botao">Salvar e Adicionar à Agenda</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 3: NOVO ALERTA CLÍNICO
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-novo-alerta">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Adicionar Alerta Clínico</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-novo-alerta">✕</button>
+            </div>
+            <form id="form-novo-alerta" class="auth-form">
+                <div class="campo-auth">
+                    <label for="alerta-titulo">Título / Paciente e Horário</label>
+                    <input type="text" id="alerta-titulo" placeholder="Ex: Bob — Curativo às 17:00" required>
+                </div>
+                <div class="campo-auth">
+                    <label for="alerta-descricao">Instrução Clínica</label>
+                    <input type="text" id="alerta-descricao" placeholder="Ex: Aplicar pomada cicatrizante e trocar bandagem." required>
+                </div>
+                <button type="submit" class="auth-botao">Adicionar aos Alertas</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 4: EMITIR RECEITA VETERINÁRIA
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-receita">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Emitir Receita Veterinária</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-receita">✕</button>
+            </div>
+            <form id="form-receita" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="receita-pet">Paciente (Pet)</label>
+                        <input type="text" id="receita-pet" placeholder="Ex: Thor" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="receita-tutor">Tutor(a)</label>
+                        <input type="text" id="receita-tutor" placeholder="Ex: Mariana Silva" required>
+                    </div>
+                </div>
+                <div class="campo-auth">
+                    <label for="receita-medicamento">Medicamento e Dosagem</label>
+                    <input type="text" id="receita-medicamento" placeholder="Ex: Meloxicam 2mg — 1 comprimido" required>
+                </div>
+                <div class="campo-auth">
+                    <label for="receita-posologia">Posologia e Observações</label>
+                    <textarea id="receita-posologia" rows="3" placeholder="Ex: Administrar por via oral a cada 24 horas durante 5 dias após alimentação." required style="width:100%; padding:12px; border:1px solid var(--cor-borda); border-radius:10px; font-family:inherit;"></textarea>
+                </div>
+                <button type="submit" class="auth-botao">Gerar Receituário</button>
+            </form>
+
+            <div id="preview-receita" style="display:none; margin-top:20px; padding:18px; border:1px dashed var(--azul); border-radius:12px; background:#f8fbff;">
+                <h4 style="color:var(--azul-escuro); margin-bottom:8px;">Receituário Pronto — Animal Planet</h4>
+                <div id="conteudo-receita-gerada" style="font-size:14px; line-height:1.6; color:#263445;"></div>
+                <button type="button" class="btn btn-primario" style="margin-top:14px; width:100%; justify-content:center;" onclick="window.print()">
+                    Imprimir / Salvar PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 5: SOLICITAR EXAME
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-exame">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Solicitar Exame Laboratorial / Imagem</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-exame">✕</button>
+            </div>
+            <form id="form-exame" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="exame-pet">Nome do Pet</label>
+                        <input type="text" id="exame-pet" placeholder="Ex: Luna" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="exame-tutor">Tutor(a)</label>
+                        <input type="text" id="exame-tutor" placeholder="Ex: Rafael Oliveira" required>
+                    </div>
+                </div>
+                <div class="campo-auth">
+                    <label for="exame-tipo">Tipo de Exame</label>
+                    <select id="exame-tipo">
+                        <option value="Hemograma Completo">Hemograma Completo</option>
+                        <option value="Perfil Bioquímico (Renal/Hepático)">Perfil Bioquímico (Renal/Hepático)</option>
+                        <option value="Ultrassonografia Abdominal">Ultrassonografia Abdominal</option>
+                        <option value="Raio-X Digital">Raio-X Digital</option>
+                        <option value="Exame Parasitológico / Citologia">Exame Parasitológico / Citologia</option>
+                    </select>
+                </div>
+                <div class="campo-auth">
+                    <label for="exame-obs">Suspeita Clínica / Observação</label>
+                    <input type="text" id="exame-obs" placeholder="Ex: Avaliação pré-anestésica / jejum de 8h">
+                </div>
+                <button type="submit" class="auth-botao">Registrar Solicitação</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 6: REGISTRAR VACINA
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-vacina">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Registrar Aplicação de Vacina</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-vacina">✕</button>
+            </div>
+            <form id="form-vacina" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="vacina-pet">Nome do Pet</label>
+                        <input type="text" id="vacina-pet" placeholder="Ex: Thor" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="vacina-tutor">Tutor(a)</label>
+                        <input type="text" id="vacina-tutor" placeholder="Ex: Mariana Silva" required>
+                    </div>
+                </div>
+                <div class="campo-auth">
+                    <label for="vacina-nome">Vacina Aplicada</label>
+                    <select id="vacina-nome">
+                        <option value="Vacina V10 Polivalente">Vacina V10 Polivalente (Canina)</option>
+                        <option value="Vacina Quádrupla Felina (V4)">Vacina Quádrupla Felina (V4)</option>
+                        <option value="Vacina Antirrábica">Vacina Antirrábica</option>
+                        <option value="Vacina Gripe Canina (Tosse dos Canis)">Vacina Gripe Canina</option>
+                    </select>
+                </div>
+                <div class="campo-auth">
+                    <label for="vacina-lote">Lote / Reforço</label>
+                    <input type="text" id="vacina-lote" placeholder="Ex: Lote #4829 • Reforço em 21 dias" required>
+                </div>
+                <button type="submit" class="auth-botao">Salvar na Carteira Digital</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 7: ATENDER PACIENTE (CONSULTA)
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-atender-consulta">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Atendimento Clínico — <span id="atender-titulo-pet">Paciente</span></h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-atender-consulta">✕</button>
+            </div>
+
+            <div id="atender-info-cabecalho" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:13px; color:#263445;"></div>
+
+            <form id="form-finalizar-consulta" class="auth-form">
+                <input type="hidden" id="atender-id-agendamento">
+                <input type="hidden" id="atender-pet-nome">
+                <input type="hidden" id="atender-pet-horario">
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="atender-peso">Peso Atual</label>
+                        <input type="text" id="atender-peso" placeholder="Ex: 31,2 kg" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="atender-temperatura">Temperatura (°C)</label>
+                        <input type="text" id="atender-temperatura" placeholder="Ex: 38,5 °C" required>
+                    </div>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="atender-diagnostico">Avaliação / Diagnóstico Clínico</label>
+                    <input type="text" id="atender-diagnostico" placeholder="Ex: Animal ativo, mucosas normocoradas, sem alterações." required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="atender-conduta">Conduta / Prescrição Realizada</label>
+                    <textarea id="atender-conduta" rows="3" placeholder="Descreva medicamentos aplicados, orientações ao tutor ou retorno..." required style="width:100%; padding:12px; border:1px solid var(--cor-borda); border-radius:10px; font-family:inherit;"></textarea>
+                </div>
+
+                <button type="submit" class="auth-botao">
+                    Finalizar Atendimento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 8: PRONTUÁRIO DO PACIENTE
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-prontuario">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Prontuário Clínico — <span id="prontuario-titulo-pet">Paciente</span></h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-prontuario">✕</button>
+            </div>
+
+            <div id="conteudo-prontuario" style="font-size:14px; line-height:1.6; color:#263445;"></div>
+
+            <div style="display:flex; gap:10px; margin-top:20px;">
+                <button type="button" class="btn btn-contorno" style="flex:1; justify-content:center;" data-fechar-btn="modal-prontuario">
+                    Fechar
+                </button>
+                <button type="button" class="btn btn-primario" id="btn-iniciar-atendimento-prontuario" style="flex:1; justify-content:center;">
+                    Iniciar Atendimento
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 9: VER RESUMO DA CONSULTA
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-resumo-consulta">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Resumo do Atendimento — <span id="resumo-titulo-pet">Paciente</span></h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-resumo-consulta">✕</button>
+            </div>
+
+            <div id="conteudo-resumo-consulta" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:18px; font-size:14px; line-height:1.7; color:#263445;"></div>
+
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button type="button" class="btn btn-contorno" style="flex:1; justify-content:center;" onclick="window.print()">
+                    Imprimir Resumo
+                </button>
+                <button type="button" class="btn btn-primario" style="flex:1; justify-content:center;" data-fechar-btn="modal-resumo-consulta">
+                    Concluir
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 10: VER LAUDO LABORATORIAL
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-ver-laudo">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Laudo Laboratorial — <span id="laudo-titulo-pet">Paciente</span></h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-ver-laudo">✕</button>
+            </div>
+
+            <div id="conteudo-laudo" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:18px; font-size:14px; line-height:1.7; color:#263445;"></div>
+
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button type="button" class="btn btn-contorno" style="flex:1; justify-content:center;" onclick="window.print()">
+                    Imprimir Laudo
+                </button>
+                <button type="button" class="btn btn-primario" style="flex:1; justify-content:center;" data-fechar-btn="modal-ver-laudo">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 11: APLICAR DOSE DE VACINA
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-aplicar-dose">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Aplicar Dose — <span id="aplicar-titulo-pet">Paciente</span></h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-aplicar-dose">✕</button>
+            </div>
+
+            <div id="aplicar-info-cabecalho" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:12px 16px; margin-bottom:16px; font-size:13px; color:#263445;"></div>
+
+            <form id="form-aplicar-dose" class="auth-form">
+                <input type="hidden" id="aplicar-registro-id">
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="aplicar-lote">Lote da Vacina</label>
+                        <input type="text" id="aplicar-lote" placeholder="Ex: Lote #9104-B" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="aplicar-reforco">Próximo Reforço</label>
+                        <input type="text" id="aplicar-reforco" value="Em 1 ano (10/12/2027)" required>
+                    </div>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="aplicar-obs">Local de Aplicação / Observações</label>
+                    <input type="text" id="aplicar-obs" value="Via subcutânea (região interescapular). Sem reações imediatas." required>
+                </div>
+
+                <button type="submit" class="auth-botao">
+                    Confirmar Aplicação
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 12: DETALHES DO EXAME & LANÇAR RESULTADO
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-detalhes-exame">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Detalhes do Exame — <span id="detalhes-titulo-pet">Paciente</span></h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-detalhes-exame">✕</button>
+            </div>
+
+            <div id="conteudo-detalhes-exame" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:16px; margin-bottom:18px; font-size:14px; line-height:1.6; color:#263445;"></div>
+
+            <form id="form-lancar-resultado-exame" class="auth-form">
+                <input type="hidden" id="detalhes-registro-id">
+                <div class="campo-auth">
+                    <label for="novo-resultado-laudo">Lançar Resultado do Laudo (opcional)</label>
+                    <textarea id="novo-resultado-laudo" rows="3" placeholder="Se o resultado já saiu, digite aqui para liberar o laudo..." required style="width:100%; padding:12px; border:1px solid var(--cor-borda); border-radius:10px; font-family:inherit;"></textarea>
+                </div>
+                <button type="submit" class="auth-botao">
+                    Liberar Laudo Pronto
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 13: CERTIFICADO DE VACINAÇÃO
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-certificado-vacina">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Certificado de Vacinação Digital</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-certificado-vacina">✕</button>
+            </div>
+
+            <div id="conteudo-certificado-vacina" style="background:#f8fbff; border:1px dashed var(--azul); border-radius:12px; padding:18px; font-size:14px; line-height:1.7; color:#263445;"></div>
+
+            <div style="display:flex; gap:10px; margin-top:18px;">
+                <button type="button" class="btn btn-contorno" style="flex:1; justify-content:center;" onclick="window.print()">
+                    Imprimir Certificado
+                </button>
+                <button type="button" class="btn btn-primario" style="flex:1; justify-content:center;" data-fechar-btn="modal-certificado-vacina">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 14: NOVO MEDICAMENTO / INSUMO
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-novo-medicamento">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Cadastrar Novo Medicamento</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-novo-medicamento">✕</button>
+            </div>
+
+            <form id="form-novo-medicamento" class="auth-form">
+                <div class="campo-auth">
+                    <label for="med-nome">Nome do Medicamento / Insumo</label>
+                    <input type="text" id="med-nome" placeholder="Ex: Prednisolona 20mg" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="med-categoria">Categoria</label>
+                    <select id="med-categoria">
+                        <option value="Anti-inflamatório">Anti-inflamatório</option>
+                        <option value="Antibiótico">Antibiótico</option>
+                        <option value="Analgésico">Analgésico</option>
+                        <option value="Imunização / Vacina">Imunização / Vacina</option>
+                        <option value="Antiparasitário / Vermífugo">Antiparasitário / Vermífugo</option>
+                        <option value="Material Hospitalar">Material Hospitalar</option>
+                    </select>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="med-quantidade">Quantidade Inicial</label>
+                        <input type="number" id="med-quantidade" min="1" value="10" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="med-unidade">Unidade</label>
+                        <select id="med-unidade">
+                            <option value="caixas">caixas</option>
+                            <option value="frascos">frascos</option>
+                            <option value="doses">doses</option>
+                            <option value="ampolas">ampolas</option>
+                            <option value="unidades">unidades</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-botao">
+                    Adicionar ao Estoque
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================
+         MODAL 15: REPOR ESTOQUE (+ ESTOQUE)
+    ======================================== -->
+    <div class="vet-modal-overlay" id="modal-repor-estoque">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Repor Estoque</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-repor-estoque">✕</button>
+            </div>
+
+            <div id="repor-info-medicamento" style="background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:14px; margin-bottom:16px; font-size:14px; color:#263445;"></div>
+
+            <form id="form-repor-estoque" class="auth-form">
+                <input type="hidden" id="repor-med-id">
+                <div class="campo-auth">
+                    <label for="repor-quantidade">Quantidade a Adicionar</label>
+                    <input type="number" id="repor-quantidade" min="1" value="10" required>
+                </div>
+
+                <button type="submit" class="auth-botao">
+                    Confirmar Entrada no Estoque
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // =========================================================================
+            // 1. BANCO DE DADOS LOCAL (PERSISTÊNCIA NO LOCALSTORAGE)
+            // =========================================================================
+            const STORAGE_KEY = "animalPlanetPainelVet_v1";
+
+            const dadosPadrao = {
+                agendamentos: [
+                    { id: "ag-1", horario: "14:30", pet: "Thor", especie: "Cão • Golden Retriever", tutor: "Mariana Silva", motivo: "Consulta de rotina", status: "esperando" },
+                    { id: "ag-2", horario: "15:15", pet: "Mia", especie: "Gato • Siamês", tutor: "Carlos Eduardo", motivo: "Reforço Vacina V4", status: "agendado" },
+                    { id: "ag-3", horario: "16:00", pet: "Bob", especie: "Cão • Bulldog Francês", tutor: "Fernanda Costa", motivo: "Avaliação dermatológica", status: "agendado" },
+                    { id: "ag-4", horario: "13:45", pet: "Luna", especie: "Gato • SRD", tutor: "Rafael Oliveira", motivo: "Retorno pós-cirúrgico", status: "concluido" }
+                ],
+                pacientes: [
+                    { nome: "Thor", especie: "Cão • Golden Retriever", tutor: "Mariana Silva", idade: "3 anos", peso: "31 kg", historico: "Vacinas em dia. Última consulta: check-up anual." },
+                    { nome: "Mia", especie: "Gato • Siamês", tutor: "Carlos Eduardo", idade: "2 anos", peso: "4,2 kg", historico: "Castrada. Retorno para reforço da vacina V4." },
+                    { nome: "Bob", especie: "Cão • Bulldog Francês", tutor: "Fernanda Costa", idade: "4 anos", peso: "13,5 kg", historico: "Sensibilidade dermatológica. Uso de shampoo hipoalergênico." },
+                    { nome: "Luna", especie: "Gato • SRD", tutor: "Rafael Oliveira", idade: "1 ano", peso: "3,8 kg", historico: "Em acompanhamento pós-operatório de castração." },
+                    { nome: "Max", especie: "Cão • Labrador", tutor: "Patrícia Lima", idade: "5 anos", peso: "34 kg", historico: "Sem alergias conhecidas. Vermifugado em Out/2026." }
+                ],
+                resumos: {
+                    "Luna": {
+                        horario: "13:45",
+                        tutor: "Rafael Oliveira",
+                        especie: "Gato • SRD",
+                        motivo: "Retorno pós-cirúrgico",
+                        peso: "3,8 kg",
+                        temperatura: "38,4 °C",
+                        diagnostico: "Cicatrização cirúrgica excelente, sem sinais de inflamação ou secreção.",
+                        conduta: "Manter colar elizabetano por mais 48h e administrar analgésico prescrito às 16:00. Alta clínica prevista."
+                    }
+                },
+                alertas: [
+                    { id: "al-1", icone: "priority_high", titulo: "Luna — Medicação às 16:00", descricao: "Administrar analgésico prescrito no pós-operatório." },
+                    { id: "al-2", icone: "lab_profile", titulo: "Hemograma de Thor disponível", descricao: "Resultado enviado pelo laboratório parceiro." }
+                ],
+                vacinasExames: [
+                    {
+                        id: "reg-thor-hemo",
+                        pet: "Thor",
+                        tutor: "Mariana Silva",
+                        procedimento: "Hemograma Completo + Bioquímico",
+                        data: "10/12/2026",
+                        status: "concluido",
+                        statusTexto: "Laudo Pronto",
+                        acaoTipo: "laudo",
+                        acaoTexto: "Ver Laudo",
+                        resultado: "Hemácias: 6,8 milhões/µL (Ref: 5,5–8,5) • Hemoglobina: 15,2 g/dL • Leucócitos: 9.400/µL • Plaquetas: 290.000/µL • Ureia: 32 mg/dL • Creatinina: 1,0 mg/dL • ALT: 41 U/L.",
+                        conclusao: "Parâmetros hematológicos e bioquímicos dentro da normalidade para a espécie."
+                    },
+                    {
+                        id: "reg-mia-v4",
+                        pet: "Mia",
+                        tutor: "Carlos Eduardo",
+                        procedimento: "Vacina Quádrupla Felina (V4)",
+                        data: "10/12/2026",
+                        status: "esperando",
+                        statusTexto: "Pendente Hoje",
+                        acaoTipo: "aplicar",
+                        acaoTexto: "Aplicar Dose",
+                        lote: "",
+                        reforco: "",
+                        obs: ""
+                    },
+                    {
+                        id: "reg-bob-pele",
+                        pet: "Bob",
+                        tutor: "Fernanda Costa",
+                        procedimento: "Raspado de Pele (Citologia)",
+                        data: "10/12/2026",
+                        status: "agendado",
+                        statusTexto: "Solicitado",
+                        acaoTipo: "detalhes",
+                        acaoTexto: "Detalhes",
+                        observacao: "Coleta programada durante a consulta das 16:00 para pesquisa de ácaros e fungos superficiais.",
+                        resultado: "",
+                        conclusao: ""
+                    }
+                ],
+                medicamentos: [
+                    { id: "med-1", nome: "Meloxicam 2mg (Comprimidos)", categoria: "Anti-inflamatório", quantidade: 28, unidade: "caixas" },
+                    { id: "med-2", nome: "Amoxicilina + Clavulanato", categoria: "Antibiótico", quantidade: 14, unidade: "frascos" },
+                    { id: "med-3", nome: "Vacina V10 Polivalente", categoria: "Imunização Canina", quantidade: 4, unidade: "doses" },
+                    { id: "med-4", nome: "Dipirona Sódica Injetável", categoria: "Analgésico", quantidade: 19, unidade: "ampolas" }
+                ],
+                kpiVacinasExtra: 0
+            };
+
+            function carregarEstado() {
+                const salvo = localStorage.getItem(STORAGE_KEY);
+                if (salvo) {
+                    try {
+                        return JSON.parse(salvo);
+                    } catch (e) {
+                        console.error("Erro ao ler dados salvos:", e);
+                    }
+                }
+                const copiaInicial = JSON.parse(JSON.stringify(dadosPadrao));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(copiaInicial));
+                return copiaInicial;
+            }
+
+            let estado = carregarEstado();
+
+            function salvarEstado() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+            }
+
+            // Botão para restaurar dados padrão caso deseje
+            document.getElementById("btn-resetar-dados").addEventListener("click", function () {
+                if (confirm("Deseja apagar todas as alterações e restaurar os dados originais da clínica?")) {
+                    localStorage.removeItem(STORAGE_KEY);
+                    estado = carregarEstado();
+                    renderizarTudo();
+                }
+            });
+
+            // =========================================================================
+            // 2. AUTENTICAÇÃO E MENU LATERAL
+            // =========================================================================
+            const nomeVetEl = document.getElementById("vet-nome");
+            const btnSair = document.getElementById("btn-sair");
+            let nomeVeterinario = "Dr(a). Veterinário(a)";
+
+            if (nomeVetEl) {
+                const usuario = JSON.parse(localStorage.getItem("animalPlanetUsuario"));
+                if (usuario && usuario.nome) {
+                    nomeVeterinario = usuario.nome;
+                    nomeVetEl.textContent = usuario.nome;
+                }
+            }
+
+            if (btnSair) {
+                btnSair.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    window.location.href = "login.html";
+                });
+            }
+
+            const itensMenu = document.querySelectorAll(".vet-menu-item");
+            const abasConteudo = document.querySelectorAll(".vet-aba-conteudo");
+            const subtituloPagina = document.getElementById("vet-subtitulo-pagina");
+
+            const subtitulosPorAba = {
+                "aba-inicio": "Confira sua agenda de atendimentos e o status dos pacientes de hoje.",
+                "aba-agenda": "Visualização detalhada dos horários marcados para hoje.",
+                "aba-pacientes": "Consulte fichas clínicas, históricos e dados dos tutores.",
+                "aba-vacinas": "Acompanhe aplicações de vacinas e resultados de exames.",
+                "aba-medicamentos": "Controle de estoque, entradas e baixa de medicamentos da clínica."
+            };
+
+            itensMenu.forEach(function (item) {
+                item.addEventListener("click", function (event) {
+                    event.preventDefault();
+                    itensMenu.forEach(el => el.classList.remove("ativo"));
+                    this.classList.add("ativo");
+
+                    const idAbaAlvo = this.dataset.aba;
+                    abasConteudo.forEach(aba => aba.classList.remove("ativa"));
+                    const abaAlvo = document.getElementById(idAbaAlvo);
+                    if (abaAlvo) abaAlvo.classList.add("ativa");
+
+                    if (subtituloPagina && subtitulosPorAba[idAbaAlvo]) {
+                        subtituloPagina.textContent = subtitulosPorAba[idAbaAlvo];
+                    }
+                });
+            });
+
+            // =========================================================================
+            // 3. FUNÇÕES DE RENDERIZAÇÃO (DESENHAM A TELA A PARTIR DO ESTADO SALVO)
+            // =========================================================================
+            function atualizarKPIs() {
+                const total = estado.agendamentos.length;
+                const concluidos = estado.agendamentos.filter(a => a.status === "concluido").length;
+                const restantes = total - concluidos;
+                const esperandoLista = estado.agendamentos.filter(a => a.status === "esperando");
+
+                document.getElementById("kpi-consultas").textContent = total;
+                document.getElementById("kpi-consultas-info").textContent = `${concluidos} concluída(s) • ${restantes} restante(s)`;
+
+                document.getElementById("kpi-espera").textContent = esperandoLista.length;
+                document.getElementById("kpi-espera-info").textContent = esperandoLista.length > 0
+                    ? `Próximo: ${esperandoLista[0].pet}`
+                    : "Nenhum paciente aguardando";
+
+                document.getElementById("kpi-vacinas").textContent = 5 + (estado.kpiVacinasExtra || 0);
+            }
+
+            function gerarLinhasAgendaHTML() {
+                if (estado.agendamentos.length === 0) {
+                    return `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">Nenhum atendimento agendado.</td></tr>`;
+                }
+
+                return estado.agendamentos.map(ag => {
+                    let statusTexto = "Confirmado";
+                    let botaoTexto = "Prontuário";
+                    let botaoClasse = "vet-btn-acao secundario btn-acao-consulta";
+                    let acaoTipo = "prontuario";
+
+                    if (ag.status === "esperando") {
+                        statusTexto = "Aguardando";
+                        botaoTexto = "Atender";
+                        botaoClasse = "vet-btn-acao btn-acao-consulta";
+                        acaoTipo = "atender";
+                    } else if (ag.status === "concluido") {
+                        statusTexto = "Finalizado";
+                        botaoTexto = "Ver resumo";
+                        botaoClasse = "vet-btn-acao secundario btn-acao-consulta";
+                        acaoTipo = "resumo";
+                    }
+
+                    return `
+                        <tr data-ag-id="${ag.id}">
+                            <td><strong>${ag.horario}</strong></td>
+                            <td>
+                                <div class="vet-pet-info">
+                                    <strong>${ag.pet}</strong>
+                                    <span>${ag.especie}</span>
+                                </div>
+                            </td>
+                            <td>${ag.tutor}</td>
+                            <td>${ag.motivo}</td>
+                            <td><span class="status-badge ${ag.status}">${statusTexto}</span></td>
+                            <td>
+                                <div class="vet-acoes-linha">
+                                    <button type="button" class="${botaoClasse}" data-acao="${acaoTipo}">
+                                        ${botaoTexto}
+                                    </button>
+                                    <button type="button" class="vet-btn-excluir btn-excluir-agendamento" title="Apagar agendamento">
+                                        <span class="material-symbols-outlined">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderizarAgendas() {
+                const html = gerarLinhasAgendaHTML();
+                document.getElementById("tbody-agenda-principal").innerHTML = html;
+                document.getElementById("tbody-agenda-aba").innerHTML = html;
+                atualizarKPIs();
+            }
+
+            function renderizarAlertas() {
+                const listaEl = document.getElementById("lista-alertas-clinicos");
+                if (estado.alertas.length === 0) {
+                    listaEl.innerHTML = `<li style="color:#64748b; font-size:13px; padding:10px 0;">Nenhum alerta clínico pendente.</li>`;
+                    return;
+                }
+
+                listaEl.innerHTML = estado.alertas.map(al => `
+                    <li class="vet-alerta-item" data-alerta-id="${al.id}">
+                        <span class="material-symbols-outlined">${al.icone}</span>
+                        <div style="flex: 1;">
+                            <strong>${al.titulo}</strong>
+                            <p>${al.descricao}</p>
+                        </div>
+                        <button type="button" class="vet-btn-concluir-alerta" title="Marcar como concluído">
+                            <span class="material-symbols-outlined">check</span>
+                        </button>
+                    </li>
+                `).join("");
+            }
+
+            function renderizarListaPacientes(lista, container) {
+                if (!container) return;
+                if (lista.length === 0) {
+                    container.innerHTML = `<p style="text-align:center; color:#64748b; padding: 20px;">Nenhum paciente encontrado.</p>`;
+                    return;
+                }
+                container.innerHTML = lista.map(pet => `
+                    <div class="vet-resultado-item">
+                        <div>
+                            <strong>${pet.nome} <span style="font-weight:500; color:#64748b; font-size:13px;">(${pet.especie})</span></strong>
+                            <p style="font-size:13px; color:#263445; margin-top:2px;">Tutor(a): <strong>${pet.tutor}</strong> • ${pet.idade} • ${pet.peso}</p>
+                            <small style="color:#64748b; display:block; margin-top:4px;">${pet.historico}</small>
+                        </div>
+                        <button type="button" class="vet-btn-acao secundario btn-abrir-ficha-lista" data-pet="${pet.nome}">
+                            Abrir Ficha
+                        </button>
+                    </div>
+                `).join("");
+            }
+
+            function renderizarVacinasExames() {
+                const tbody = document.getElementById("tbody-vacinas-exames");
+                if (estado.vacinasExames.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding:24px;">Nenhum registro de vacina ou exame.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = estado.vacinasExames.map(reg => {
+                    const btnClasse = reg.acaoTipo === "aplicar"
+                        ? "vet-btn-acao btn-acao-vacina-exame"
+                        : "vet-btn-acao secundario btn-acao-vacina-exame";
+
+                    return `
+                        <tr data-registro-id="${reg.id}">
+                            <td>
+                                <div class="vet-pet-info">
+                                    <strong>${reg.pet}</strong>
+                                    <span>Tutor: ${reg.tutor}</span>
+                                </div>
+                            </td>
+                            <td>${reg.procedimento}</td>
+                            <td>${reg.data}</td>
+                            <td><span class="status-badge ${reg.status}">${reg.statusTexto}</span></td>
+                            <td>
+                                <button type="button" class="${btnClasse}" data-tipo="${reg.acaoTipo}">
+                                    ${reg.acaoTexto}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderizarMedicamentos() {
+                const tbody = document.getElementById("tbody-medicamentos");
+                const contador = document.getElementById("contador-itens-estoque");
+                contador.textContent = estado.medicamentos.length === 1
+                    ? "1 item monitorado"
+                    : `${estado.medicamentos.length} itens monitorados`;
+
+                if (estado.medicamentos.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding:24px;">Nenhum medicamento cadastrado no estoque.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = estado.medicamentos.map(med => {
+                    let statusClasse = "concluido";
+                    let statusTexto = "Em Estoque";
+
+                    if (med.quantidade === 0) {
+                        statusClasse = "esperando";
+                        statusTexto = "Esgotado";
+                    } else if (med.quantidade <= 5) {
+                        statusClasse = "esperando";
+                        statusTexto = "Estoque Baixo";
+                    }
+
+                    return `
+                        <tr data-med-id="${med.id}">
+                            <td><strong>${med.nome}</strong></td>
+                            <td>${med.categoria}</td>
+                            <td><span class="qtd-estoque">${med.quantidade}</span> ${med.unidade}</td>
+                            <td><span class="status-badge ${statusClasse}">${statusTexto}</span></td>
+                            <td>
+                                <div class="vet-acoes-linha">
+                                    <button type="button" class="vet-btn-acao secundario btn-dar-baixa" title="Retirar 1 unidade">
+                                        -1
+                                    </button>
+                                    <button type="button" class="vet-btn-acao btn-repor-estoque" title="Adicionar estoque">
+                                        + Estoque
+                                    </button>
+                                    <button type="button" class="vet-btn-excluir btn-excluir-medicamento" title="Remover medicamento">
+                                        <span class="material-symbols-outlined">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            function renderizarTudo() {
+                renderizarAgendas();
+                renderizarAlertas();
+                renderizarListaPacientes(estado.pacientes, document.getElementById("lista-aba-pacientes"));
+                renderizarVacinasExames();
+                renderizarMedicamentos();
+            }
+
+            // Inicializa toda a tela com os dados salvos
+            renderizarTudo();
+
+            // =========================================================================
+            // 4. FILTROS E MODAIS
+            // =========================================================================
+            const filtroAbaPacientes = document.getElementById("filtro-aba-pacientes");
+            if (filtroAbaPacientes) {
+                filtroAbaPacientes.addEventListener("input", function () {
+                    const termo = this.value.toLowerCase();
+                    const filtrados = estado.pacientes.filter(p =>
+                        p.nome.toLowerCase().includes(termo) ||
+                        p.especie.toLowerCase().includes(termo) ||
+                        p.tutor.toLowerCase().includes(termo)
+                    );
+                    renderizarListaPacientes(filtrados, document.getElementById("lista-aba-pacientes"));
+                });
+            }
+
+            function abrirModal(id) {
+                const modal = document.getElementById(id);
+                if (modal) modal.classList.add("ativo");
+            }
+
+            document.getElementById("btn-abrir-busca").addEventListener("click", () => {
+                abrirModal("modal-buscar-pet");
+                const inputPesquisa = document.getElementById("input-pesquisa-pet");
+                inputPesquisa.value = "";
+                renderizarListaPacientes(estado.pacientes, document.getElementById("lista-resultados-pets"));
+                inputPesquisa.focus();
+            });
+
+            document.getElementById("btn-abrir-atendimento").addEventListener("click", () => abrirModal("modal-novo-atendimento"));
+            document.getElementById("btn-novo-alerta").addEventListener("click", () => abrirModal("modal-novo-alerta"));
+            document.getElementById("btn-abrir-receita").addEventListener("click", () => {
+                document.getElementById("preview-receita").style.display = "none";
+                abrirModal("modal-receita");
+            });
+            document.getElementById("btn-abrir-exame").addEventListener("click", () => abrirModal("modal-exame"));
+            document.getElementById("btn-abrir-vacina").addEventListener("click", () => abrirModal("modal-vacina"));
+            document.getElementById("btn-abrir-novo-medicamento").addEventListener("click", () => abrirModal("modal-novo-medicamento"));
+
+            document.querySelectorAll(".vet-modal-fechar, [data-fechar-btn]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const alvo = btn.dataset.fechar || btn.dataset.fecharBtn;
+                    if (alvo) document.getElementById(alvo).classList.remove("ativo");
+                });
+            });
+
+            window.addEventListener("click", e => {
+                if (e.target.classList.contains("vet-modal-overlay")) {
+                    e.target.classList.remove("ativo");
+                }
+            });
+
+            document.getElementById("input-pesquisa-pet").addEventListener("input", function () {
+                const termo = this.value.toLowerCase();
+                const filtrados = estado.pacientes.filter(p =>
+                    p.nome.toLowerCase().includes(termo) ||
+                    p.especie.toLowerCase().includes(termo) ||
+                    p.tutor.toLowerCase().includes(termo)
+                );
+                renderizarListaPacientes(filtrados, document.getElementById("lista-resultados-pets"));
+            });
+
+            // =========================================================================
+            // 5. ATENDER, PRONTUÁRIO E RESUMO DA CONSULTA
+            // =========================================================================
+            function buscarDadosPaciente(nome) {
+                return estado.pacientes.find(p => p.nome.toLowerCase() === nome.toLowerCase()) || {
+                    nome: nome,
+                    especie: "Não informado",
+                    tutor: "Não informado",
+                    idade: "Não informada",
+                    peso: "-",
+                    historico: "Primeiro atendimento registrado na clínica."
+                };
+            }
+
+            let pacienteSelecionadoProntuario = null;
+
+            function abrirModalAtender(agId, nomePet, horario, especie, tutor, motivo) {
+                const dados = buscarDadosPaciente(nomePet);
+                document.getElementById("atender-titulo-pet").textContent = nomePet;
+                document.getElementById("atender-id-agendamento").value = agId || "";
+                document.getElementById("atender-pet-nome").value = nomePet;
+                document.getElementById("atender-pet-horario").value = horario;
+                document.getElementById("atender-peso").value = dados.peso !== "-" ? dados.peso : "";
+                document.getElementById("atender-temperatura").value = "38,5 °C";
+                document.getElementById("atender-diagnostico").value = "";
+                document.getElementById("atender-conduta").value = "";
+
+                document.getElementById("atender-info-cabecalho").innerHTML = `
+                    <strong>Paciente:</strong> ${nomePet} (${especie || dados.especie}) &nbsp;•&nbsp;
+                    <strong>Tutor(a):</strong> ${tutor || dados.tutor}<br>
+                    <strong>Motivo agendado:</strong> ${motivo || "Consulta clínica"} &nbsp;•&nbsp;
+                    <strong>Horário:</strong> ${horario}
+                `;
+                abrirModal("modal-atender-consulta");
+            }
+
+            function abrirModalProntuario(agId, nomePet, horario, motivo) {
+                const dados = buscarDadosPaciente(nomePet);
+                pacienteSelecionadoProntuario = {
+                    agId: agId || "",
+                    nome: dados.nome,
+                    horario: horario || "Agora",
+                    especie: dados.especie,
+                    tutor: dados.tutor,
+                    motivo: motivo || "Consulta clínica"
+                };
+
+                document.getElementById("prontuario-titulo-pet").textContent = dados.nome;
+                document.getElementById("conteudo-prontuario").innerHTML = `
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; background:#f8fbff; border:1px solid var(--cor-borda); border-radius:12px; padding:14px; margin-bottom:14px;">
+                        <div><small style="color:#64748b;">Espécie / Raça</small><br><strong>${dados.especie}</strong></div>
+                        <div><small style="color:#64748b;">Tutor(a)</small><br><strong>${dados.tutor}</strong></div>
+                        <div><small style="color:#64748b;">Idade</small><br><strong>${dados.idade}</strong></div>
+                        <div><small style="color:#64748b;">Último Peso</small><br><strong>${dados.peso}</strong></div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <strong style="color:var(--azul-escuro);">Histórico Clínico:</strong>
+                        <p style="margin-top:4px;">${dados.historico}</p>
+                    </div>
+                    ${motivo ? `<div><strong style="color:var(--azul-escuro);">Agendamento de Hoje (${horario}):</strong><p style="margin-top:4px;">${motivo}</p></div>` : ""}
+                `;
+                abrirModal("modal-prontuario");
+            }
+
+            function abrirModalResumo(nomePet, horario, especie, tutor, motivo) {
+                const resumo = estado.resumos[nomePet] || {
+                    horario: horario,
+                    tutor: tutor,
+                    especie: especie,
+                    motivo: motivo,
+                    peso: "-",
+                    temperatura: "38,5 °C",
+                    diagnostico: "Atendimento clínico concluído sem intercorrências.",
+                    conduta: "Orientações gerais passadas ao tutor."
+                };
+
+                document.getElementById("resumo-titulo-pet").textContent = nomePet;
+                document.getElementById("conteudo-resumo-consulta").innerHTML = `
+                    <p><strong>Paciente:</strong> ${nomePet} (${resumo.especie}) &nbsp;|&nbsp; <strong>Horário:</strong> ${resumo.horario}</p>
+                    <p><strong>Tutor(a):</strong> ${resumo.tutor} &nbsp;|&nbsp; <strong>Motivo:</strong> ${resumo.motivo}</p>
+                    <hr style="border:none; border-top:1px solid var(--cor-borda); margin:12px 0;">
+                    <p><strong>Sinais Vitais:</strong> Peso: ${resumo.peso} &nbsp;•&nbsp; Temperatura: ${resumo.temperatura}</p>
+                    <p style="margin-top:8px;"><strong>Diagnóstico / Avaliação:</strong><br>${resumo.diagnostico}</p>
+                    <p style="margin-top:8px;"><strong>Conduta / Prescrição:</strong><br>${resumo.conduta}</p>
+                    <p style="margin-top:12px; font-size:12px; color:#64748b;">Atendido por ${nomeVeterinario} • 10/12/2026</p>
+                `;
+                abrirModal("modal-resumo-consulta");
+            }
+
+            document.getElementById("btn-iniciar-atendimento-prontuario").addEventListener("click", function () {
+                document.getElementById("modal-prontuario").classList.remove("ativo");
+                if (pacienteSelecionadoProntuario) {
+                    abrirModalAtender(
+                        pacienteSelecionadoProntuario.agId,
+                        pacienteSelecionadoProntuario.nome,
+                        pacienteSelecionadoProntuario.horario,
+                        pacienteSelecionadoProntuario.especie,
+                        pacienteSelecionadoProntuario.tutor,
+                        pacienteSelecionadoProntuario.motivo
+                    );
+                }
+            });
+
+            document.getElementById("form-finalizar-consulta").addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const agId = document.getElementById("atender-id-agendamento").value;
+                const nomePet = document.getElementById("atender-pet-nome").value;
+                const horario = document.getElementById("atender-pet-horario").value;
+                const peso = document.getElementById("atender-peso").value.trim();
+                const temperatura = document.getElementById("atender-temperatura").value.trim();
+                const diagnostico = document.getElementById("atender-diagnostico").value.trim();
+                const conduta = document.getElementById("atender-conduta").value.trim();
+
+                const dadosPet = buscarDadosPaciente(nomePet);
+                dadosPet.peso = peso;
+                dadosPet.historico = `Consulta em 10/12/2026: ${diagnostico} (${conduta})`;
+
+                let motivoLinha = "Consulta clínica";
+                let tutorLinha = dadosPet.tutor;
+                let especieLinha = dadosPet.especie;
+
+                const ag = estado.agendamentos.find(item => item.id === agId || (item.pet === nomePet && item.horario === horario));
+                if (ag) {
+                    ag.status = "concluido";
+                    motivoLinha = ag.motivo;
+                    tutorLinha = ag.tutor;
+                    especieLinha = ag.especie;
+                }
+
+                estado.resumos[nomePet] = {
+                    horario: horario,
+                    tutor: tutorLinha,
+                    especie: especieLinha,
+                    motivo: motivoLinha,
+                    peso: peso,
+                    temperatura: temperatura,
+                    diagnostico: diagnostico,
+                    conduta: conduta
+                };
+
+                salvarEstado();
+                renderizarAgendas();
+                renderizarListaPacientes(estado.pacientes, document.getElementById("lista-aba-pacientes"));
+
+                document.getElementById("modal-atender-consulta").classList.remove("ativo");
+                abrirModalResumo(nomePet, horario, especieLinha, tutorLinha, motivoLinha);
+            });
+
+            // =========================================================================
+            // 6. NOVO ATENDIMENTO
+            // =========================================================================
+            document.getElementById("form-novo-atendimento").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const nomePet = document.getElementById("novo-pet-nome").value.trim();
+                const especie = document.getElementById("novo-pet-especie").value.trim();
+                const tutor = document.getElementById("novo-pet-tutor").value.trim();
+                const horario = document.getElementById("novo-pet-horario").value;
+                const motivo = document.getElementById("novo-pet-motivo").value.trim();
+                const status = document.getElementById("novo-pet-status").value;
+
+                estado.agendamentos.unshift({
+                    id: "ag-" + Date.now(),
+                    horario: horario,
+                    pet: nomePet,
+                    especie: especie,
+                    tutor: tutor,
+                    motivo: motivo,
+                    status: status
+                });
+
+                const jaExiste = estado.pacientes.some(p => p.nome.toLowerCase() === nomePet.toLowerCase());
+                if (!jaExiste) {
+                    estado.pacientes.unshift({
+                        nome: nomePet,
+                        especie: especie,
+                        tutor: tutor,
+                        idade: "Recém-cadastrado",
+                        peso: "-",
+                        historico: "Atendimento registrado hoje: " + motivo
+                    });
+                }
+
+                salvarEstado();
+                renderizarAgendas();
+                renderizarListaPacientes(estado.pacientes, document.getElementById("lista-aba-pacientes"));
+
+                this.reset();
+                document.getElementById("modal-novo-atendimento").classList.remove("ativo");
+            });
+
+            // =========================================================================
+            // 7. VACINAS E EXAMES (LAUDO, APLICAR DOSE, DETALHES, CERTIFICADO)
+            // =========================================================================
+            function abrirModalLaudo(reg) {
+                document.getElementById("laudo-titulo-pet").textContent = reg.pet;
+                document.getElementById("conteudo-laudo").innerHTML = `
+                    <p><strong>Paciente:</strong> ${reg.pet} &nbsp;|&nbsp; <strong>Tutor(a):</strong> ${reg.tutor}</p>
+                    <p><strong>Exame:</strong> ${reg.procedimento} &nbsp;|&nbsp; <strong>Data:</strong> ${reg.data}</p>
+                    <hr style="border:none; border-top:1px solid var(--cor-borda); margin:12px 0;">
+                    <p><strong>Resultados Analisados:</strong><br>${reg.resultado}</p>
+                    <p style="margin-top:10px;"><strong>Conclusão Laboratorial:</strong><br>${reg.conclusao}</p>
+                    <p style="margin-top:12px; font-size:12px; color:#64748b;">Validado por ${nomeVeterinario} • Laboratório Animal Planet</p>
+                `;
+                abrirModal("modal-ver-laudo");
+            }
+
+            function abrirModalCertificado(reg) {
+                document.getElementById("conteudo-certificado-vacina").innerHTML = `
+                    <p><strong>Paciente:</strong> ${reg.pet} &nbsp;|&nbsp; <strong>Tutor(a):</strong> ${reg.tutor}</p>
+                    <p><strong>Imunizante:</strong> ${reg.procedimento}</p>
+                    <p><strong>Data da Aplicação:</strong> ${reg.data} &nbsp;|&nbsp; <strong>Lote:</strong> ${reg.lote || "Lote clínico verificado"}</p>
+                    ${reg.reforco ? `<p><strong>Próximo Reforço:</strong> ${reg.reforco}</p>` : ""}
+                    ${reg.obs ? `<p><strong>Observação:</strong> ${reg.obs}</p>` : ""}
+                    <p style="margin-top:12px; font-size:12px; color:#64748b;">Assinado digitalmente por ${nomeVeterinario} • Clínica Animal Planet</p>
+                `;
+                abrirModal("modal-certificado-vacina");
+            }
+
+            document.getElementById("form-aplicar-dose").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const regId = document.getElementById("aplicar-registro-id").value;
+                const lote = document.getElementById("aplicar-lote").value.trim();
+                const reforco = document.getElementById("aplicar-reforco").value.trim();
+                const obs = document.getElementById("aplicar-obs").value.trim();
+
+                const reg = estado.vacinasExames.find(r => r.id === regId);
+                if (reg) {
+                    reg.lote = lote;
+                    reg.reforco = reforco;
+                    reg.obs = obs;
+                    reg.status = "concluido";
+                    reg.statusTexto = "Aplicada";
+                    reg.acaoTipo = "certificado";
+                    reg.acaoTexto = "Certificado";
+                }
+
+                salvarEstado();
+                renderizarVacinasExames();
+
+                this.reset();
+                document.getElementById("modal-aplicar-dose").classList.remove("ativo");
+                if (reg) abrirModalCertificado(reg);
+            });
+
+            document.getElementById("form-lancar-resultado-exame").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const regId = document.getElementById("detalhes-registro-id").value;
+                const resultadoTexto = document.getElementById("novo-resultado-laudo").value.trim();
+
+                const reg = estado.vacinasExames.find(r => r.id === regId);
+                if (reg) {
+                    reg.resultado = resultadoTexto;
+                    reg.conclusao = "Laudo liberado clinicamente pelo médico veterinário responsável.";
+                    reg.status = "concluido";
+                    reg.statusTexto = "Laudo Pronto";
+                    reg.acaoTipo = "laudo";
+                    reg.acaoTexto = "Ver Laudo";
+                }
+
+                salvarEstado();
+                renderizarVacinasExames();
+
+                this.reset();
+                document.getElementById("modal-detalhes-exame").classList.remove("ativo");
+                if (reg) abrirModalLaudo(reg);
+            });
+
+            // =========================================================================
+            // 8. MEDICAMENTOS (NOVO MEDICAMENTO E REPOR ESTOQUE)
+            // =========================================================================
+            document.getElementById("form-novo-medicamento").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const nome = document.getElementById("med-nome").value.trim();
+                const categoria = document.getElementById("med-categoria").value;
+                const quantidade = parseInt(document.getElementById("med-quantidade").value);
+                const unidade = document.getElementById("med-unidade").value;
+
+                estado.medicamentos.unshift({
+                    id: "med-" + Date.now(),
+                    nome: nome,
+                    categoria: categoria,
+                    quantidade: quantidade,
+                    unidade: unidade
+                });
+
+                salvarEstado();
+                renderizarMedicamentos();
+
+                this.reset();
+                document.getElementById("modal-novo-medicamento").classList.remove("ativo");
+            });
+
+            document.getElementById("form-repor-estoque").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const medId = document.getElementById("repor-med-id").value;
+                const qtdAdicionar = parseInt(document.getElementById("repor-quantidade").value);
+
+                const med = estado.medicamentos.find(m => m.id === medId);
+                if (med) {
+                    med.quantidade += qtdAdicionar;
+                    salvarEstado();
+                    renderizarMedicamentos();
+                }
+
+                this.reset();
+                document.getElementById("modal-repor-estoque").classList.remove("ativo");
+            });
+
+            // =========================================================================
+            // 9. DELEGAÇÃO DE CLIQUES EM TODA A PÁGINA
+            // =========================================================================
+            document.body.addEventListener("click", function (event) {
+                // Estoque: Dar Baixa (-1)
+                const btnBaixa = event.target.closest(".btn-dar-baixa");
+                if (btnBaixa) {
+                    const tr = btnBaixa.closest("tr");
+                    const med = estado.medicamentos.find(m => m.id === tr.dataset.medId);
+                    if (med && med.quantidade > 0) {
+                        med.quantidade -= 1;
+                        salvarEstado();
+                        renderizarMedicamentos();
+                    }
+                    return;
+                }
+
+                // Estoque: Abrir modal + Estoque
+                const btnRepor = event.target.closest(".btn-repor-estoque");
+                if (btnRepor) {
+                    const tr = btnRepor.closest("tr");
+                    const med = estado.medicamentos.find(m => m.id === tr.dataset.medId);
+                    if (med) {
+                        document.getElementById("repor-med-id").value = med.id;
+                        document.getElementById("repor-info-medicamento").innerHTML = `
+                            <strong>Item selecionado:</strong> ${med.nome}<br>
+                            <strong>Estoque atual:</strong> ${med.quantidade} ${med.unidade}
+                        `;
+                        document.getElementById("repor-quantidade").value = 10;
+                        abrirModal("modal-repor-estoque");
+                    }
+                    return;
+                }
+
+                // Estoque: Excluir medicamento
+                const btnExcluirMed = event.target.closest(".btn-excluir-medicamento");
+                if (btnExcluirMed) {
+                    const tr = btnExcluirMed.closest("tr");
+                    const medId = tr.dataset.medId;
+                    const med = estado.medicamentos.find(m => m.id === medId);
+                    if (med && confirm(`Deseja remover "${med.nome}" da lista de estoque?`)) {
+                        estado.medicamentos = estado.medicamentos.filter(m => m.id !== medId);
+                        salvarEstado();
+                        renderizarMedicamentos();
+                    }
+                    return;
+                }
+
+                // Vacinas e Exames: Ver Laudo / Aplicar Dose / Detalhes / Certificado
+                const btnVacExame = event.target.closest(".btn-acao-vacina-exame");
+                if (btnVacExame) {
+                    const tr = btnVacExame.closest("tr");
+                    const reg = estado.vacinasExames.find(r => r.id === tr.dataset.registroId);
+                    const tipo = btnVacExame.dataset.tipo;
+                    if (!reg) return;
+
+                    if (tipo === "laudo") {
+                        abrirModalLaudo(reg);
+                    } else if (tipo === "aplicar") {
+                        document.getElementById("aplicar-titulo-pet").textContent = reg.pet;
+                        document.getElementById("aplicar-registro-id").value = reg.id;
+                        document.getElementById("aplicar-info-cabecalho").innerHTML = `
+                            <strong>Paciente:</strong> ${reg.pet} &nbsp;•&nbsp; <strong>Tutor(a):</strong> ${reg.tutor}<br>
+                            <strong>Vacina Agendada:</strong> ${reg.procedimento}
+                        `;
+                        abrirModal("modal-aplicar-dose");
+                    } else if (tipo === "detalhes") {
+                        document.getElementById("detalhes-titulo-pet").textContent = reg.pet;
+                        document.getElementById("detalhes-registro-id").value = reg.id;
+                        document.getElementById("conteudo-detalhes-exame").innerHTML = `
+                            <p><strong>Paciente:</strong> ${reg.pet} &nbsp;|&nbsp; <strong>Tutor(a):</strong> ${reg.tutor}</p>
+                            <p><strong>Exame Solicitado:</strong> ${reg.procedimento} (${reg.data})</p>
+                            <p style="margin-top:8px;"><strong>Observação Clínica:</strong> ${reg.observacao || "Sem observações adicionais."}</p>
+                        `;
+                        abrirModal("modal-detalhes-exame");
+                    } else if (tipo === "certificado") {
+                        abrirModalCertificado(reg);
+                    }
+                    return;
+                }
+
+                // Agenda: Atender / Prontuário / Ver resumo
+                const btnConsulta = event.target.closest(".btn-acao-consulta");
+                if (btnConsulta) {
+                    const tr = btnConsulta.closest("tr");
+                    const ag = estado.agendamentos.find(a => a.id === tr.dataset.agId);
+                    const acao = btnConsulta.dataset.acao;
+                    if (!ag) return;
+
+                    if (acao === "atender") {
+                        abrirModalAtender(ag.id, ag.pet, ag.horario, ag.especie, ag.tutor, ag.motivo);
+                    } else if (acao === "prontuario") {
+                        abrirModalProntuario(ag.id, ag.pet, ag.horario, ag.motivo);
+                    } else if (acao === "resumo") {
+                        abrirModalResumo(ag.pet, ag.horario, ag.especie, ag.tutor, ag.motivo);
+                    }
+                    return;
+                }
+
+                // Busca / Pacientes: Abrir Ficha
+                const btnFicha = event.target.closest(".btn-abrir-ficha-lista");
+                if (btnFicha) {
+                    document.getElementById("modal-buscar-pet").classList.remove("ativo");
+                    abrirModalProntuario("", btnFicha.dataset.pet, "", "");
+                    return;
+                }
+
+                // Agenda: Lixeira (Apagar agendamento)
+                const btnExcluirAg = event.target.closest(".btn-excluir-agendamento");
+                if (btnExcluirAg) {
+                    const tr = btnExcluirAg.closest("tr");
+                    const agId = tr.dataset.agId;
+                    const ag = estado.agendamentos.find(a => a.id === agId);
+
+                    if (ag && confirm(`Deseja realmente apagar o agendamento de ${ag.pet}?`)) {
+                        estado.agendamentos = estado.agendamentos.filter(a => a.id !== agId);
+                        salvarEstado();
+                        renderizarAgendas();
+                    }
+                }
+            });
+
+            // =========================================================================
+            // 10. ALERTAS CLÍNICOS
+            // =========================================================================
+            const listaAlertas = document.getElementById("lista-alertas-clinicos");
+            listaAlertas.addEventListener("click", function (event) {
+                const btnConcluir = event.target.closest(".vet-btn-concluir-alerta");
+                if (!btnConcluir) return;
+                const item = btnConcluir.closest("li");
+                const alertaId = item.dataset.alertaId;
+
+                item.style.opacity = "0.5";
+                item.style.textDecoration = "line-through";
+                setTimeout(() => {
+                    estado.alertas = estado.alertas.filter(a => a.id !== alertaId);
+                    salvarEstado();
+                    renderizarAlertas();
+                }, 300);
+            });
+
+            document.getElementById("form-novo-alerta").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const titulo = document.getElementById("alerta-titulo").value.trim();
+                const desc = document.getElementById("alerta-descricao").value.trim();
+
+                estado.alertas.unshift({
+                    id: "al-" + Date.now(),
+                    icone: "notifications_active",
+                    titulo: titulo,
+                    descricao: desc
+                });
+
+                salvarEstado();
+                renderizarAlertas();
+
+                this.reset();
+                document.getElementById("modal-novo-alerta").classList.remove("ativo");
+            });
+
+            // =========================================================================
+            // 11. ACESSO RÁPIDO: RECEITA, EXAME E VACINA
+            // =========================================================================
+            document.getElementById("form-receita").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const pet = document.getElementById("receita-pet").value.trim();
+                const tutor = document.getElementById("receita-tutor").value.trim();
+                const med = document.getElementById("receita-medicamento").value.trim();
+                const posologia = document.getElementById("receita-posologia").value.trim();
+
+                document.getElementById("conteudo-receita-gerada").innerHTML = `
+                    <p><strong>Paciente:</strong> ${pet} &nbsp;|&nbsp; <strong>Tutor(a):</strong> ${tutor}</p>
+                    <p style="margin-top:8px;"><strong>Prescrição:</strong> ${med}</p>
+                    <p style="margin-top:4px;"><strong>Posologia:</strong> ${posologia}</p>
+                    <p style="margin-top:12px; font-size:12px; color:#64748b;">Emitido em 10/12/2026 por ${nomeVeterinario}</p>
+                `;
+                document.getElementById("preview-receita").style.display = "block";
+            });
+
+            document.getElementById("form-exame").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const pet = document.getElementById("exame-pet").value.trim();
+                const tutor = document.getElementById("exame-tutor").value.trim();
+                const tipo = document.getElementById("exame-tipo").value;
+                const obs = document.getElementById("exame-obs").value.trim();
+
+                estado.vacinasExames.unshift({
+                    id: "reg-exame-" + Date.now(),
+                    pet: pet,
+                    tutor: tutor,
+                    procedimento: tipo,
+                    data: "10/12/2026",
+                    status: "agendado",
+                    statusTexto: "Solicitado",
+                    acaoTipo: "detalhes",
+                    acaoTexto: "Detalhes",
+                    observacao: obs || "Sem observações adicionais.",
+                    resultado: "",
+                    conclusao: ""
+                });
+
+                salvarEstado();
+                renderizarVacinasExames();
+
+                this.reset();
+                document.getElementById("modal-exame").classList.remove("ativo");
+            });
+
+            document.getElementById("form-vacina").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const pet = document.getElementById("vacina-pet").value.trim();
+                const tutor = document.getElementById("vacina-tutor").value.trim();
+                const vacina = document.getElementById("vacina-nome").value;
+                const lote = document.getElementById("vacina-lote").value.trim();
+
+                const novoRegistro = {
+                    id: "reg-vacina-" + Date.now(),
+                    pet: pet,
+                    tutor: tutor,
+                    procedimento: `${vacina} (${lote})`,
+                    data: "10/12/2026",
+                    status: "concluido",
+                    statusTexto: "Aplicada",
+                    acaoTipo: "certificado",
+                    acaoTexto: "Certificado",
+                    lote: lote,
+                    reforco: "",
+                    obs: "Aplicação registrada via painel clínico."
+                };
+
+                estado.vacinasExames.unshift(novoRegistro);
+                estado.kpiVacinasExtra = (estado.kpiVacinasExtra || 0) + 1;
+
+                // Se aplicou V10, desconta 1 dose no estoque salvo
+                if (vacina.includes("V10")) {
+                    const medV10 = estado.medicamentos.find(m => m.nome.includes("V10"));
+                    if (medV10 && medV10.quantidade > 0) {
+                        medV10.quantidade -= 1;
+                    }
+                }
+
+                salvarEstado();
+                renderizarVacinasExames();
+                renderizarMedicamentos();
+                atualizarKPIs();
+
+                this.reset();
+                document.getElementById("modal-vacina").classList.remove("ativo");
+                abrirModalCertificado(novoRegistro);
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Conta | Animal Planet</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="auth-body">
+
+    <main class="auth-container">
+        <div class="auth-card">
+            <div class="auth-topo">
+                <a href="index.html" class="auth-logo">
+                    <img src="assents/logo.png" alt="Animal Planet">
+                </a>
+                <h1>Crie sua conta!</h1>
+                <p>Faça parte do Animal Planet e organize melhor o cuidado com os pets.</p>
+            </div>
+
+            <form id="form-cadastro" class="auth-form">
+                <div class="campo-auth">
+                    <label for="cad-nome">Nome completo</label>
+                    <input type="text" id="cad-nome" placeholder="Digite seu nome" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="cad-email">E-mail</label>
+                    <input type="email" id="cad-email" placeholder="Digite seu e-mail" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="cad-tipo">Tipo de usuário</label>
+                    <select id="cad-tipo" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="cliente">Cliente / Tutor(a)</option>
+                        <option value="veterinario">Veterinário(a)</option>
+                        <option value="recepcionista">Recepcionista</option>
+                        <option value="administrador">Administrador(a)</option>
+                    </select>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="cad-senha">Senha</label>
+                    <input type="password" id="cad-senha" placeholder="Crie uma senha" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="cad-confirmar-senha">Confirmar senha</label>
+                    <input type="password" id="cad-confirmar-senha" placeholder="Digite a senha novamente" required>
+                </div>
+
+                <div class="auth-termos" style="display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 4px 0;">
+                    <input type="checkbox" id="cad-termos" required>
+                    <label for="cad-termos">
+                        Li e aceito os <a href="#">termos de uso</a> e a <a href="#">política de privacidade</a>.
+                    </label>
+                </div>
+
+                <button type="submit" class="auth-botao">Criar minha conta</button>
+            </form>
+
+            <div class="auth-divisor">
+                <span>ou</span>
+            </div>
+
+            <p class="auth-rodape">
+                Já possui uma conta? <a href="login.html">Faça login</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        function redirecionarPorPerfil(tipo) {
+            const rotas = {
+                "cliente": "cliente.html",
+                "veterinario": "veterinario.html",
+                "recepcionista": "recepcao.html",
+                "administrador": "admin.html"
+            };
+            window.location.href = rotas[tipo] || "cliente.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const formCadastro = document.getElementById("form-cadastro");
+
+            formCadastro.addEventListener("submit", function (event) {
+                event.preventDefault();
+
+                const nome = document.getElementById("cad-nome").value.trim();
+                const email = document.getElementById("cad-email").value.trim();
+                const tipo = document.getElementById("cad-tipo").value;
+                const senha = document.getElementById("cad-senha").value;
+                const confirmarSenha = document.getElementById("cad-confirmar-senha").value;
+
+                if (!tipo) {
+                    alert("Por favor, selecione o tipo de usuário.");
+                    return;
+                }
+
+                if (senha !== confirmarSenha) {
+                    alert("As senhas não coincidem. Verifique e tente novamente.");
+                    return;
+                }
+
+                const novoUsuario = { nome, email, tipo, senha };
+
+                // Salva sessão ativa
+                localStorage.setItem("animalPlanetUsuario", JSON.stringify(novoUsuario));
+
+                // Salva na lista geral de usuários para o Login reconhecer o perfil
+                const listaUsuarios = JSON.parse(localStorage.getItem("animalPlanetUsuariosLista")) || [];
+                const idx = listaUsuarios.findIndex(u => u.email.toLowerCase() === email.toLowerCase());
+                if (idx >= 0) {
+                    listaUsuarios[idx] = novoUsuario;
+                } else {
+                    listaUsuarios.push(novoUsuario);
+                }
+                localStorage.setItem("animalPlanetUsuariosLista", JSON.stringify(listaUsuarios));
+
+                // Vai direto para a página correspondente ao perfil
+                redirecionarPorPerfil(tipo);
+            });
+        });
+    </script>
+
+</body>
+</html>

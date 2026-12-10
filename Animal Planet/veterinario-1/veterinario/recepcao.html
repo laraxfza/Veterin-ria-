@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepção | Animal Planet</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="vet-body">
+
+    <div class="vet-layout">
+
+        <!-- BARRA LATERAL DA RECEPÇÃO -->
+        <aside class="vet-sidebar">
+            <div class="vet-sidebar-topo">
+                <a href="recepcao.html" class="vet-logo">
+                    <img src="assents/logo.png" alt="Animal Planet">
+                </a>
+                <span class="vet-badge-perfil" style="background: #fef3c7; color: #b45309;">Recepção & Triagem</span>
+            </div>
+
+            <nav class="vet-menu">
+                <a href="#inicio" class="vet-menu-item ativo" data-aba="rec-inicio">
+                    <span class="material-symbols-outlined">desk</span>
+                    Check-in & Agenda
+                </a>
+                <a href="#tutores" class="vet-menu-item" data-aba="rec-tutores">
+                    <span class="material-symbols-outlined">group</span>
+                    Tutores & Pets
+                </a>
+                <a href="#caixa" class="vet-menu-item" data-aba="rec-caixa">
+                    <span class="material-symbols-outlined">payments</span>
+                    Pagamentos & Caixa
+                </a>
+            </nav>
+
+            <div class="vet-sidebar-rodape">
+                <a href="login.html" id="btn-sair-rec" class="vet-btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair da conta
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="vet-main">
+
+            <!-- TOPO -->
+            <header class="vet-topbar">
+                <div>
+                    <span class="hero-etiqueta" style="margin-bottom: 8px;">
+                        Atendimento Frontal • Clínica Animal Planet
+                    </span>
+                    <h1 class="vet-boas-vindas">
+                        Olá, <span id="rec-nome">Recepcionista</span>!
+                    </h1>
+                    <p class="vet-subtitulo" id="rec-subtitulo">
+                        Gerencie a chegada dos pacientes, novos agendamentos e pagamentos do dia.
+                    </p>
+                </div>
+
+                <div class="vet-topbar-acoes">
+                    <button type="button" class="btn btn-contorno" id="btn-rec-novo-cadastro">
+                        <span class="material-symbols-outlined">person_add</span>
+                        Cadastrar Tutor / Pet
+                    </button>
+                    <button type="button" class="btn btn-primario" id="btn-rec-agendar">
+                        <span class="material-symbols-outlined">event_available</span>
+                        Agendar Consulta
+                    </button>
+                </div>
+            </header>
+
+            <!-- ========================================
+                 ABA 1: CHECK-IN & AGENDA DO DIA
+            ======================================== -->
+            <div class="vet-aba-conteudo ativa" id="rec-inicio">
+                <section class="vet-kpis">
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone azul">
+                            <span class="material-symbols-outlined">calendar_today</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Agendados Hoje</span>
+                            <strong class="vet-kpi-valor" id="kpi-rec-total">0</strong>
+                            <small class="vet-kpi-info">Na agenda da clínica</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone laranja">
+                            <span class="material-symbols-outlined">chair</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Na Sala de Espera</span>
+                            <strong class="vet-kpi-valor" id="kpi-rec-espera">0</strong>
+                            <small class="vet-kpi-info">Check-in realizado</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone verde">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Atendimentos Concluídos</span>
+                            <strong class="vet-kpi-valor" id="kpi-rec-concluidos">0</strong>
+                            <small class="vet-kpi-info">Liberados pelo veterinário</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone verde">
+                            <span class="material-symbols-outlined">point_of_sale</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Caixa do Dia</span>
+                            <strong class="vet-kpi-valor" id="kpi-rec-caixa">R$ 0,00</strong>
+                            <small class="vet-kpi-info">Recebimentos registrados</small>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Controle de Chegada & Agenda</h2>
+                            <p>Confirme a chegada dos pacientes para enviar à fila do veterinário</p>
+                        </div>
+                        <span class="vet-tag-data">Quinta-feira, 10 Dez</span>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Paciente / Espécie</th>
+                                    <th>Tutor(a)</th>
+                                    <th>Motivo</th>
+                                    <th>Status</th>
+                                    <th>Ação da Recepção</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-rec-agenda"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 2: TUTORES & PETS CADASTRADOS
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="rec-tutores">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Cadastro de Tutores & Pets</h2>
+                            <p>Pesquise fichas cadastrais ou registre novos clientes</p>
+                        </div>
+                        <div style="display: flex; gap: 10px;">
+                            <div class="campo-auth" style="min-width: 240px;">
+                                <input type="text" id="filtro-rec-tutores" placeholder="Buscar tutor ou pet...">
+                            </div>
+                            <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-rec-novo-cadastro').click()">
+                                + Novo Cadastro
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="vet-lista-resultados" id="lista-rec-tutores" style="max-height: none;"></div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 3: PAGAMENTOS & CAIXA DO DIA
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="rec-caixa">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Movimentação de Caixa — Hoje</h2>
+                            <p>Registre pagamentos de consultas, vacinas e exames</p>
+                        </div>
+                        <button type="button" class="btn btn-primario" id="btn-rec-novo-pagamento">
+                            <span class="material-symbols-outlined">add</span>
+                            Registrar Pagamento
+                        </button>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Tutor(a) / Pet</th>
+                                    <th>Serviço</th>
+                                    <th>Forma de Pagamento</th>
+                                    <th>Valor</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-rec-caixa"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL 1: AGENDAR CONSULTA -->
+    <div class="vet-modal-overlay" id="modal-rec-agendar">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Novo Agendamento (Recepção)</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-rec-agendar">✕</button>
+            </div>
+
+            <form id="form-rec-agendar" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="rec-ag-pet">Nome do Pet</label>
+                        <input type="text" id="rec-ag-pet" placeholder="Ex: Belinha" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="rec-ag-especie">Espécie / Raça</label>
+                        <input type="text" id="rec-ag-especie" placeholder="Ex: Cão • Maltês" required>
+                    </div>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="rec-ag-tutor">Nome do Tutor(a)</label>
+                        <input type="text" id="rec-ag-tutor" placeholder="Ex: Juliana Martins" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="rec-ag-horario">Horário</label>
+                        <input type="time" id="rec-ag-horario" value="16:45" required>
+                    </div>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="rec-ag-motivo">Motivo do Atendimento</label>
+                    <input type="text" id="rec-ag-motivo" placeholder="Ex: Consulta de rotina, vacina..." required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="rec-ag-status">Situação Atual</label>
+                    <select id="rec-ag-status">
+                        <option value="agendado">Confirmado (Ainda vai chegar)</option>
+                        <option value="esperando">Já chegou (Sala de Espera)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="auth-botao">Salvar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: CADASTRAR TUTOR E PET -->
+    <div class="vet-modal-overlay" id="modal-rec-cadastro">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Cadastrar Novo Tutor e Pet</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-rec-cadastro">✕</button>
+            </div>
+
+            <form id="form-rec-cadastro" class="auth-form">
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="rec-cad-tutor">Nome do Tutor(a)</label>
+                        <input type="text" id="rec-cad-tutor" placeholder="Ex: Marcos Antônio" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="rec-cad-telefone">Telefone / WhatsApp</label>
+                        <input type="text" id="rec-cad-telefone" placeholder="(63) 99999-0000" required>
+                    </div>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="rec-cad-pet">Nome do Pet</label>
+                        <input type="text" id="rec-cad-pet" placeholder="Ex: Zeus" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="rec-cad-especie">Espécie / Raça</label>
+                        <input type="text" id="rec-cad-especie" placeholder="Ex: Cão • Pastor Alemão" required>
+                    </div>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="rec-cad-idade">Idade</label>
+                        <input type="text" id="rec-cad-idade" placeholder="Ex: 3 anos" required>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="rec-cad-peso">Peso</label>
+                        <input type="text" id="rec-cad-peso" placeholder="Ex: 28 kg" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-botao">Concluir Cadastro</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: REGISTRAR PAGAMENTO -->
+    <div class="vet-modal-overlay" id="modal-rec-pagamento">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Registrar Recebimento</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-rec-pagamento">✕</button>
+            </div>
+
+            <form id="form-rec-pagamento" class="auth-form">
+                <div class="campo-auth">
+                    <label for="pag-cliente">Tutor(a) / Paciente</label>
+                    <input type="text" id="pag-cliente" placeholder="Ex: Rafael Oliveira (Luna)" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="pag-servico">Serviço Realizado</label>
+                    <input type="text" id="pag-servico" placeholder="Ex: Consulta Clínica + Medicação" required>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="pag-forma">Forma de Pagamento</label>
+                        <select id="pag-forma">
+                            <option value="PIX">PIX</option>
+                            <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            <option value="Cartão de Débito">Cartão de Débito</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="pag-valor">Valor (R$)</label>
+                        <input type="number" id="pag-valor" step="0.01" min="1" placeholder="150.00" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-botao">Confirmar Pagamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const usuario = JSON.parse(localStorage.getItem("animalPlanetUsuario")) || {
+                nome: "Recepcionista",
+                tipo: "recepcionista"
+            };
+            document.getElementById("rec-nome").textContent = usuario.nome;
+
+            document.getElementById("btn-sair-rec").addEventListener("click", function (e) {
+                e.preventDefault();
+                window.location.href = "login.html";
+            });
+
+            // Chaves compartilhadas com a clínica
+            const VET_STORAGE_KEY = "animalPlanetPainelVet_v1";
+            const CAIXA_STORAGE_KEY = "animalPlanetCaixaRecepcao_v1";
+
+            const dadosVetFallback = {
+                agendamentos: [
+                    { id: "ag-1", horario: "14:30", pet: "Thor", especie: "Cão • Golden Retriever", tutor: "Mariana Silva", motivo: "Consulta de rotina", status: "esperando" },
+                    { id: "ag-2", horario: "15:15", pet: "Mia", especie: "Gato • Siamês", tutor: "Carlos Eduardo", motivo: "Reforço Vacina V4", status: "agendado" },
+                    { id: "ag-3", horario: "16:00", pet: "Bob", especie: "Cão • Bulldog Francês", tutor: "Fernanda Costa", motivo: "Avaliação dermatológica", status: "agendado" },
+                    { id: "ag-4", horario: "13:45", pet: "Luna", especie: "Gato • SRD", tutor: "Rafael Oliveira", motivo: "Retorno pós-cirúrgico", status: "concluido" }
+                ],
+                pacientes: [
+                    { nome: "Thor", especie: "Cão • Golden Retriever", tutor: "Mariana Silva", idade: "3 anos", peso: "31 kg", historico: "Vacinas em dia." },
+                    { nome: "Mia", especie: "Gato • Siamês", tutor: "Carlos Eduardo", idade: "2 anos", peso: "4,2 kg", historico: "Reforço V4." },
+                    { nome: "Bob", especie: "Cão • Bulldog Francês", tutor: "Fernanda Costa", idade: "4 anos", peso: "13,5 kg", historico: "Avaliação dermatológica." },
+                    { nome: "Luna", especie: "Gato • SRD", tutor: "Rafael Oliveira", idade: "1 ano", peso: "3,8 kg", historico: "Pós-operatório." }
+                ]
+            };
+
+            const caixaPadrao = [
+                { id: "pag-1", horario: "14:05", cliente: "Rafael Oliveira (Luna)", servico: "Retorno Pós-cirúrgico", forma: "PIX", valor: 120.00 }
+            ];
+
+            let dadosClinica = JSON.parse(localStorage.getItem(VET_STORAGE_KEY)) || dadosVetFallback;
+            let movimentacoesCaixa = JSON.parse(localStorage.getItem(CAIXA_STORAGE_KEY)) || caixaPadrao;
+
+            function salvarDadosClinica() {
+                localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(dadosClinica));
+            }
+
+            function salvarCaixa() {
+                localStorage.setItem(CAIXA_STORAGE_KEY, JSON.stringify(movimentacoesCaixa));
+            }
+
+            // Navegação das Abas
+            const itensMenu = document.querySelectorAll(".vet-menu-item");
+            const abasConteudo = document.querySelectorAll(".vet-aba-conteudo");
+
+            itensMenu.forEach(item => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    itensMenu.forEach(el => el.classList.remove("ativo"));
+                    this.classList.add("ativo");
+
+                    abasConteudo.forEach(aba => aba.classList.remove("ativa"));
+                    document.getElementById(this.dataset.aba).classList.add("ativa");
+                });
+            });
+
+            function formatarMoeda(valor) {
+                return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+            }
+
+            // Renderizar tudo
+            function renderizarRecepcao() {
+                const ags = dadosClinica.agendamentos || [];
+                const espera = ags.filter(a => a.status === "esperando").length;
+                const concluidos = ags.filter(a => a.status === "concluido").length;
+                const totalCaixa = movimentacoesCaixa.reduce((acc, item) => acc + Number(item.valor), 0);
+
+                document.getElementById("kpi-rec-total").textContent = ags.length;
+                document.getElementById("kpi-rec-espera").textContent = espera;
+                document.getElementById("kpi-rec-concluidos").textContent = concluidos;
+                document.getElementById("kpi-rec-caixa").textContent = formatarMoeda(totalCaixa);
+
+                // Tabela de Check-in e Agenda
+                const tbodyAgenda = document.getElementById("tbody-rec-agenda");
+                if (ags.length === 0) {
+                    tbodyAgenda.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">Nenhum atendimento agendado hoje.</td></tr>`;
+                } else {
+                    tbodyAgenda.innerHTML = ags.map(ag => {
+                        let statusTexto = "Confirmado";
+                        let acaoHTML = `
+                            <button type="button" class="vet-btn-acao btn-checkin-chegada" data-id="${ag.id}">
+                                Confirmar Chegada
+                            </button>
+                        `;
+
+                        if (ag.status === "esperando") {
+                            statusTexto = "Aguardando";
+                            acaoHTML = `<span style="font-size:12px; font-weight:600; color:#b45309;">Na sala de espera</span>`;
+                        } else if (ag.status === "concluido") {
+                            statusTexto = "Finalizado";
+                            acaoHTML = `
+                                <button type="button" class="vet-btn-acao secundario btn-cobrar-consulta" data-tutor="${ag.tutor}" data-pet="${ag.pet}" data-motivo="${ag.motivo}">
+                                    Receber / Caixa
+                                </button>
+                            `;
+                        }
+
+                        return `
+                            <tr>
+                                <td><strong>${ag.horario}</strong></td>
+                                <td>
+                                    <div class="vet-pet-info">
+                                        <strong>${ag.pet}</strong>
+                                        <span>${ag.especie}</span>
+                                    </div>
+                                </td>
+                                <td>${ag.tutor}</td>
+                                <td>${ag.motivo}</td>
+                                <td><span class="status-badge ${ag.status}">${statusTexto}</span></td>
+                                <td>
+                                    <div class="vet-acoes-linha">
+                                        ${acaoHTML}
+                                        <button type="button" class="vet-btn-excluir btn-rec-excluir-ag" data-id="${ag.id}" title="Cancelar agendamento">
+                                            <span class="material-symbols-outlined">delete</span>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    }).join("");
+                }
+
+                // Lista de Tutores e Pets
+                renderizarListaTutores(dadosClinica.pacientes || []);
+
+                // Tabela de Caixa
+                const tbodyCaixa = document.getElementById("tbody-rec-caixa");
+                tbodyCaixa.innerHTML = movimentacoesCaixa.map(m => `
+                    <tr>
+                        <td><strong>${m.horario}</strong></td>
+                        <td>${m.cliente}</td>
+                        <td>${m.servico}</td>
+                        <td>${m.forma}</td>
+                        <td><strong>${formatarMoeda(Number(m.valor))}</strong></td>
+                        <td><span class="status-badge concluido">Pago</span></td>
+                    </tr>
+                `).join("");
+            }
+
+            function renderizarListaTutores(lista) {
+                const container = document.getElementById("lista-rec-tutores");
+                if (lista.length === 0) {
+                    container.innerHTML = `<p style="text-align:center; color:#64748b; padding:20px;">Nenhum tutor ou pet encontrado.</p>`;
+                    return;
+                }
+                container.innerHTML = lista.map(p => `
+                    <div class="vet-resultado-item">
+                        <div>
+                            <strong>Tutor(a): ${p.tutor} &nbsp;•&nbsp; Pet: ${p.nome} <span style="font-weight:500; color:#64748b; font-size:13px;">(${p.especie})</span></strong>
+                            <p style="font-size:13px; color:#263445; margin-top:4px;">Idade: ${p.idade} • Peso: ${p.peso}</p>
+                        </div>
+                        <button type="button" class="vet-btn-acao secundario btn-agendar-rapido-tutor" data-pet="${p.nome}" data-especie="${p.especie}" data-tutor="${p.tutor}">
+                            Agendar Horário
+                        </button>
+                    </div>
+                `).join("");
+            }
+
+            renderizarRecepcao();
+
+            // Filtro de tutores
+            document.getElementById("filtro-rec-tutores").addEventListener("input", function () {
+                const termo = this.value.toLowerCase();
+                const filtrados = (dadosClinica.pacientes || []).filter(p =>
+                    p.tutor.toLowerCase().includes(termo) ||
+                    p.nome.toLowerCase().includes(termo) ||
+                    p.especie.toLowerCase().includes(termo)
+                );
+                renderizarListaTutores(filtrados);
+            });
+
+            // Controle de Modais
+            function abrirModal(id) {
+                document.getElementById(id).classList.add("ativo");
+            }
+
+            document.getElementById("btn-rec-agendar").addEventListener("click", () => abrirModal("modal-rec-agendar"));
+            document.getElementById("btn-rec-novo-cadastro").addEventListener("click", () => abrirModal("modal-rec-cadastro"));
+            document.getElementById("btn-rec-novo-pagamento").addEventListener("click", () => abrirModal("modal-rec-pagamento"));
+
+            document.querySelectorAll(".vet-modal-fechar").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.getElementById(btn.dataset.fechar).classList.remove("ativo");
+                });
+            });
+
+            // Salvar Novo Agendamento
+            document.getElementById("form-rec-agendar").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const pet = document.getElementById("rec-ag-pet").value.trim();
+                const especie = document.getElementById("rec-ag-especie").value.trim();
+                const tutor = document.getElementById("rec-ag-tutor").value.trim();
+                const horario = document.getElementById("rec-ag-horario").value;
+                const motivo = document.getElementById("rec-ag-motivo").value.trim();
+                const status = document.getElementById("rec-ag-status").value;
+
+                dadosClinica.agendamentos.unshift({
+                    id: "ag-" + Date.now(),
+                    horario,
+                    pet,
+                    especie,
+                    tutor,
+                    motivo,
+                    status
+                });
+
+                salvarDadosClinica();
+                renderizarRecepcao();
+                this.reset();
+                document.getElementById("modal-rec-agendar").classList.remove("ativo");
+            });
+
+            // Salvar Novo Cadastro de Tutor e Pet
+            document.getElementById("form-rec-cadastro").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const tutor = document.getElementById("rec-cad-tutor").value.trim();
+                const telefone = document.getElementById("rec-cad-telefone").value.trim();
+                const nome = document.getElementById("rec-cad-pet").value.trim();
+                const especie = document.getElementById("rec-cad-especie").value.trim();
+                const idade = document.getElementById("rec-cad-idade").value.trim();
+                const peso = document.getElementById("rec-cad-peso").value.trim();
+
+                dadosClinica.pacientes.unshift({
+                    nome,
+                    especie,
+                    tutor,
+                    idade,
+                    peso,
+                    historico: `Cadastrado pela recepção. Contato: ${telefone}`
+                });
+
+                salvarDadosClinica();
+                renderizarRecepcao();
+                this.reset();
+                document.getElementById("modal-rec-cadastro").classList.remove("ativo");
+            });
+
+            // Salvar Pagamento no Caixa
+            document.getElementById("form-rec-pagamento").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const agora = new Date();
+                const horaFormatada = agora.toTimeString().slice(0, 5);
+
+                movimentacoesCaixa.unshift({
+                    id: "pag-" + Date.now(),
+                    horario: horaFormatada,
+                    cliente: document.getElementById("pag-cliente").value.trim(),
+                    servico: document.getElementById("pag-servico").value.trim(),
+                    forma: document.getElementById("pag-forma").value,
+                    valor: parseFloat(document.getElementById("pag-valor").value)
+                });
+
+                salvarCaixa();
+                renderizarRecepcao();
+                this.reset();
+                document.getElementById("modal-rec-pagamento").classList.remove("ativo");
+            });
+
+            // Delegação de cliques nas tabelas
+            document.body.addEventListener("click", function (e) {
+                // Confirmar Chegada (Check-in)
+                const btnCheckin = e.target.closest(".btn-checkin-chegada");
+                if (btnCheckin) {
+                    const ag = dadosClinica.agendamentos.find(a => a.id === btnCheckin.dataset.id);
+                    if (ag) {
+                        ag.status = "esperando";
+                        salvarDadosClinica();
+                        renderizarRecepcao();
+                    }
+                    return;
+                }
+
+                // Receber / Caixa direto da linha concluída
+                const btnCobrar = e.target.closest(".btn-cobrar-consulta");
+                if (btnCobrar) {
+                    document.getElementById("pag-cliente").value = `${btnCobrar.dataset.tutor} (${btnCobrar.dataset.pet})`;
+                    document.getElementById("pag-servico").value = btnCobrar.dataset.motivo;
+                    document.getElementById("pag-valor").value = "150.00";
+                    abrirModal("modal-rec-pagamento");
+                    return;
+                }
+
+                // Excluir agendamento
+                const btnExcluir = e.target.closest(".btn-rec-excluir-ag");
+                if (btnExcluir) {
+                    const id = btnExcluir.dataset.id;
+                    if (confirm("Deseja cancelar este agendamento?")) {
+                        dadosClinica.agendamentos = dadosClinica.agendamentos.filter(a => a.id !== id);
+                        salvarDadosClinica();
+                        renderizarRecepcao();
+                    }
+                    return;
+                }
+
+                // Agendar rápido da aba Tutores
+                const btnAgRapido = e.target.closest(".btn-agendar-rapido-tutor");
+                if (btnAgRapido) {
+                    document.getElementById("rec-ag-pet").value = btnAgRapido.dataset.pet;
+                    document.getElementById("rec-ag-especie").value = btnAgRapido.dataset.especie;
+                    document.getElementById("rec-ag-tutor").value = btnAgRapido.dataset.tutor;
+                    abrirModal("modal-rec-agendar");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

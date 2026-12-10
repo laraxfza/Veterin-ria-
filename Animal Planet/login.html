@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Entrar | Animal Planet</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQupF2FvNapafj3EFZ6xi7TrXA0aU91HBsrBdHUHiw40w&s=10">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+
+<body class="pagina-acesso">
+
+    <main class="acesso">
+
+        <aside class="acesso-painel">
+
+            <a href="index.html" class="acesso-logo">
+                🐾 ANIMAL PLANET
+            </a>
+
+            <h2>Que bom ter você de volta!</h2>
+
+            <p>Organize os atendimentos e cuide melhor dos seus pacientes.</p>
+
+            <ul class="acesso-vantagens">
+                <li>
+                    <span class="material-symbols-outlined">description</span>
+                    Agendamento de consultas
+                </li>
+
+                <li>
+                    <span class="material-symbols-outlined">calendar_month</span>
+                    Calendário
+                </li>
+
+                <li>
+                    <span class="material-symbols-outlined">verified_user</span>
+                    Controle de vacinas
+                </li>
+            </ul>
+
+        </aside>
+
+        <section class="acesso-conteudo">
+
+            <a href="index.html" class="acesso-voltar">
+                <span class="material-symbols-outlined">arrow_back</span>
+                Voltar ao início
+            </a>
+
+            <div class="acesso-card">
+
+                <h1>Entrar</h1>
+
+                <p class="acesso-subtitulo">
+                    Acesse sua conta do Animal Planet.
+                </p>
+
+                <form id="formLogin" class="acesso-form">
+
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seu@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="senha">Senha</label>
+
+                    <div class="campo-senha">
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="mostrar-senha"
+                            onclick="mostrarSenha('senha')"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                    <div class="acesso-opcoes">
+
+                        <label class="checkbox">
+                            <input type="checkbox" id="lembrar">
+                            Lembrar de mim
+                        </label>
+
+                        <a href="#" id="linkEsqueciSenha">
+                            Esqueci minha senha
+                        </a>
+
+                    </div>
+
+                    <p id="mensagemLogin" role="status" aria-live="polite"></p>
+
+                    <button
+                        type="submit"
+                        id="botaoLogin"
+                        class="btn btn-primario btn-grande"
+                    >
+                        Entrar
+                    </button>
+
+                </form>
+
+                <p class="acesso-trocar">
+                    Ainda não tem conta?
+                    <a href="cadastro.html">Cadastre-se</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        function mostrarSenha(id) {
+            const campo = document.getElementById(id);
+
+            campo.type = campo.type === "password"
+                ? "text"
+                : "password";
+        }
+    </script>
+
+    <script type="module" src="script-entrar.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração | Animal Planet</title>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+</head>
+<body class="vet-body">
+
+    <div class="vet-layout">
+
+        <!-- BARRA LATERAL DO ADMINISTRADOR -->
+        <aside class="vet-sidebar">
+            <div class="vet-sidebar-topo">
+                <a href="admin.html" class="vet-logo">
+                    <img src="assents/logo.png" alt="Animal Planet">
+                </a>
+                <span class="vet-badge-perfil" style="background: #ede9fe; color: #5b21b6;">Administração</span>
+            </div>
+
+            <nav class="vet-menu">
+                <a href="#visao-geral" class="vet-menu-item ativo" data-aba="adm-inicio">
+                    <span class="material-symbols-outlined">analytics</span>
+                    Visão Geral
+                </a>
+                <a href="#equipe" class="vet-menu-item" data-aba="adm-usuarios">
+                    <span class="material-symbols-outlined">manage_accounts</span>
+                    Equipe & Usuários
+                </a>
+                <a href="#financeiro" class="vet-menu-item" data-aba="adm-financeiro">
+                    <span class="material-symbols-outlined">account_balance</span>
+                    Financeiro & Caixa
+                </a>
+                <a href="#estoque-critico" class="vet-menu-item" data-aba="adm-estoque">
+                    <span class="material-symbols-outlined">inventory</span>
+                    Auditoria de Estoque
+                </a>
+            </nav>
+
+            <div class="vet-sidebar-rodape">
+                <a href="login.html" id="btn-sair-adm" class="vet-btn-sair">
+                    <span class="material-symbols-outlined">logout</span>
+                    Sair da conta
+                </a>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="vet-main">
+
+            <!-- TOPO -->
+            <header class="vet-topbar">
+                <div>
+                    <span class="hero-etiqueta" style="margin-bottom: 8px;">
+                        Gestão Executiva • Clínica Animal Planet
+                    </span>
+                    <h1 class="vet-boas-vindas">
+                        Olá, <span id="adm-nome">Administrador(a)</span>!
+                    </h1>
+                    <p class="vet-subtitulo">
+                        Acompanhe indicadores financeiros, equipe cadastrada e auditoria operacional da clínica.
+                    </p>
+                </div>
+
+                <div class="vet-topbar-acoes">
+                    <button type="button" class="btn btn-contorno" id="btn-adm-novo-lancamento">
+                        <span class="material-symbols-outlined">attach_money</span>
+                        Lançamento Financeiro
+                    </button>
+                    <button type="button" class="btn btn-primario" id="btn-adm-novo-usuario">
+                        <span class="material-symbols-outlined">person_add</span>
+                        Novo Usuário
+                    </button>
+                </div>
+            </header>
+
+            <!-- ========================================
+                 ABA 1: VISÃO GERAL (INDICADORES)
+            ======================================== -->
+            <div class="vet-aba-conteudo ativa" id="adm-inicio">
+                <section class="vet-kpis">
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone verde">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Faturamento do Dia</span>
+                            <strong class="vet-kpi-valor" id="kpi-adm-faturamento">R$ 0,00</strong>
+                            <small class="vet-kpi-info">Recebimentos confirmados</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone azul">
+                            <span class="material-symbols-outlined">event_note</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Consultas na Agenda</span>
+                            <strong class="vet-kpi-valor" id="kpi-adm-consultas">0</strong>
+                            <small class="vet-kpi-info" id="kpi-adm-consultas-info">0 concluídas</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone azul">
+                            <span class="material-symbols-outlined">badge</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Usuários do Sistema</span>
+                            <strong class="vet-kpi-valor" id="kpi-adm-usuarios">0</strong>
+                            <small class="vet-kpi-info">Contas ativas no portal</small>
+                        </div>
+                    </article>
+
+                    <article class="vet-kpi-card">
+                        <div class="vet-kpi-icone laranja">
+                            <span class="material-symbols-outlined">warning</span>
+                        </div>
+                        <div>
+                            <span class="vet-kpi-label">Alertas de Estoque</span>
+                            <strong class="vet-kpi-valor" id="kpi-adm-estoque-baixo">0</strong>
+                            <small class="vet-kpi-info">Itens com saldo baixo</small>
+                        </div>
+                    </article>
+                </section>
+
+                <div class="vet-grid-conteudo">
+                    <!-- RESUMO OPERACIONAL DA AGENDA -->
+                    <section class="vet-card">
+                        <div class="vet-card-header">
+                            <div>
+                                <h2>Resumo de Atendimentos da Clínica</h2>
+                                <p>Visão consolidada dos atendimentos em andamento e finalizados</p>
+                            </div>
+                            <span class="vet-tag-data">Tempo Real</span>
+                        </div>
+
+                        <div class="vet-tabela-wrapper">
+                            <table class="vet-tabela">
+                                <thead>
+                                    <tr>
+                                        <th>Horário</th>
+                                        <th>Paciente</th>
+                                        <th>Tutor(a)</th>
+                                        <th>Serviço / Motivo</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbody-adm-resumo-agenda"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- PAINEL DE ALERTAS ADMINISTRATIVOS -->
+                    <aside class="vet-coluna-lateral">
+                        <section class="vet-card">
+                            <div class="vet-card-header">
+                                <h2>Prioridades de Gestão</h2>
+                            </div>
+                            <ul class="vet-lista-alertas" id="lista-adm-prioridades"></ul>
+                        </section>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ========================================
+                 ABA 2: EQUIPE & USUÁRIOS
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="adm-usuarios">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Controle de Usuários & Permissões</h2>
+                            <p>Gerencie veterinários, recepcionistas, administradores e clientes cadastrados</p>
+                        </div>
+                        <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-adm-novo-usuario').click()">
+                            <span class="material-symbols-outlined">add</span>
+                            Cadastrar Usuário
+                        </button>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>E-mail de Acesso</th>
+                                    <th>Perfil / Cargo</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-adm-usuarios"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 3: FINANCEIRO & CAIXA
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="adm-financeiro">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Fluxo Financeiro Consolidado</h2>
+                            <p>Entradas da recepção e lançamentos administrativos</p>
+                        </div>
+                        <button type="button" class="btn btn-primario" onclick="document.getElementById('btn-adm-novo-lancamento').click()">
+                            <span class="material-symbols-outlined">add</span>
+                            Novo Lançamento
+                        </button>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Horário</th>
+                                    <th>Descrição / Cliente</th>
+                                    <th>Categoria / Serviço</th>
+                                    <th>Forma</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-adm-financeiro"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ========================================
+                 ABA 4: AUDITORIA DE ESTOQUE
+            ======================================== -->
+            <div class="vet-aba-conteudo" id="adm-estoque">
+                <section class="vet-card">
+                    <div class="vet-card-header">
+                        <div>
+                            <h2>Auditoria da Farmácia & Insumos</h2>
+                            <p>Acompanhe quantidades atuais e autorize reposições de compra</p>
+                        </div>
+                        <span class="vet-tag-data" id="adm-tag-estoque">0 itens</span>
+                    </div>
+
+                    <div class="vet-tabela-wrapper">
+                        <table class="vet-tabela">
+                            <thead>
+                                <tr>
+                                    <th>Medicamento / Insumo</th>
+                                    <th>Categoria</th>
+                                    <th>Quantidade Atual</th>
+                                    <th>Situação</th>
+                                    <th>Ação Gerencial</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-adm-estoque"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL 1: CADASTRAR NOVO USUÁRIO -->
+    <div class="vet-modal-overlay" id="modal-adm-usuario">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Cadastrar Novo Usuário</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-adm-usuario">✕</button>
+            </div>
+
+            <form id="form-adm-usuario" class="auth-form">
+                <div class="campo-auth">
+                    <label for="adm-user-nome">Nome completo</label>
+                    <input type="text" id="adm-user-nome" placeholder="Ex: Dra. Camila Rocha" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="adm-user-email">E-mail</label>
+                    <input type="email" id="adm-user-email" placeholder="camila@animalplanet.com" required>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="adm-user-tipo">Cargo / Perfil</label>
+                        <select id="adm-user-tipo">
+                            <option value="veterinario">Veterinário(a)</option>
+                            <option value="recepcionista">Recepcionista</option>
+                            <option value="administrador">Administrador(a)</option>
+                            <option value="cliente">Cliente / Tutor(a)</option>
+                        </select>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="adm-user-senha">Senha de Acesso</label>
+                        <input type="password" id="adm-user-senha" placeholder="Crie uma senha" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-botao">Salvar Usuário</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: NOVO LANÇAMENTO FINANCEIRO -->
+    <div class="vet-modal-overlay" id="modal-adm-financeiro">
+        <div class="vet-modal">
+            <div class="vet-modal-header">
+                <h3>Novo Lançamento Financeiro</h3>
+                <button type="button" class="vet-modal-fechar" data-fechar="modal-adm-financeiro">✕</button>
+            </div>
+
+            <form id="form-adm-financeiro" class="auth-form">
+                <div class="campo-auth">
+                    <label for="adm-fin-cliente">Descrição / Pagador</label>
+                    <input type="text" id="adm-fin-cliente" placeholder="Ex: Plano Preventivo Anual - Carlos Eduardo" required>
+                </div>
+
+                <div class="campo-auth">
+                    <label for="adm-fin-servico">Categoria / Serviço</label>
+                    <input type="text" id="adm-fin-servico" placeholder="Ex: Cirurgia / Internação / Convênio" required>
+                </div>
+
+                <div class="vet-form-duplo">
+                    <div class="campo-auth">
+                        <label for="adm-fin-forma">Forma de Pagamento</label>
+                        <select id="adm-fin-forma">
+                            <option value="PIX">PIX</option>
+                            <option value="Cartão de Crédito">Cartão de Crédito</option>
+                            <option value="Transferência Bancária">Transferência Bancária</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+                    </div>
+                    <div class="campo-auth">
+                        <label for="adm-fin-valor">Valor (R$)</label>
+                        <input type="number" id="adm-fin-valor" step="0.01" min="1" placeholder="350.00" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="auth-botao">Registrar no Caixa</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const usuarioAtual = JSON.parse(localStorage.getItem("animalPlanetUsuario")) || {
+                nome: "Administrador(a)",
+                email: "admin@animalplanet.com",
+                tipo: "administrador"
+            };
+            document.getElementById("adm-nome").textContent = usuarioAtual.nome;
+
+            document.getElementById("btn-sair-adm").addEventListener("click", function (e) {
+                e.preventDefault();
+                window.location.href = "login.html";
+            });
+
+            // Chaves compartilhadas do sistema
+            const VET_STORAGE_KEY = "animalPlanetPainelVet_v1";
+            const CAIXA_STORAGE_KEY = "animalPlanetCaixaRecepcao_v1";
+            const USERS_STORAGE_KEY = "animalPlanetUsuariosLista";
+
+            function carregarDados() {
+                const painelVet = JSON.parse(localStorage.getItem(VET_STORAGE_KEY)) || {
+                    agendamentos: [
+                        { id: "ag-1", horario: "14:30", pet: "Thor", especie: "Cão • Golden Retriever", tutor: "Mariana Silva", motivo: "Consulta de rotina", status: "esperando" },
+                        { id: "ag-4", horario: "13:45", pet: "Luna", especie: "Gato • SRD", tutor: "Rafael Oliveira", motivo: "Retorno pós-cirúrgico", status: "concluido" }
+                    ],
+                    medicamentos: [
+                        { id: "med-1", nome: "Meloxicam 2mg (Comprimidos)", categoria: "Anti-inflamatório", quantidade: 28, unidade: "caixas" },
+                        { id: "med-3", nome: "Vacina V10 Polivalente", categoria: "Imunização Canina", quantidade: 4, unidade: "doses" }
+                    ]
+                };
+
+                const caixa = JSON.parse(localStorage.getItem(CAIXA_STORAGE_KEY)) || [
+                    { id: "pag-1", horario: "14:05", cliente: "Rafael Oliveira (Luna)", servico: "Retorno Pós-cirúrgico", forma: "PIX", valor: 120.00 }
+                ];
+
+                let usuarios = JSON.parse(localStorage.getItem(USERS_STORAGE_KEY)) || [];
+                if (usuarios.length === 0 && usuarioAtual.email) {
+                    usuarios = [usuarioAtual];
+                    localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usuarios));
+                }
+
+                return { painelVet, caixa, usuarios };
+            }
+
+            let { painelVet, caixa, usuarios } = carregarDados();
+
+            // Navegação das Abas
+            const itensMenu = document.querySelectorAll(".vet-menu-item");
+            const abasConteudo = document.querySelectorAll(".vet-aba-conteudo");
+
+            itensMenu.forEach(item => {
+                item.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    itensMenu.forEach(el => el.classList.remove("ativo"));
+                    this.classList.add("ativo");
+
+                    abasConteudo.forEach(aba => aba.classList.remove("ativa"));
+                    document.getElementById(this.dataset.aba).classList.add("ativa");
+                });
+            });
+
+            function formatarMoeda(valor) {
+                return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+            }
+
+            const nomesPerfis = {
+                "administrador": { texto: "Administrador(a)", classe: "concluido" },
+                "veterinario": { texto: "Veterinário(a)", classe: "agendado" },
+                "recepcionista": { texto: "Recepcionista", classe: "esperando" },
+                "cliente": { texto: "Cliente / Tutor(a)", classe: "agendado" }
+            };
+
+            function renderizarAdmin() {
+                const ags = painelVet.agendamentos || [];
+                const meds = painelVet.medicamentos || [];
+                const concluidos = ags.filter(a => a.status === "concluido").length;
+                const estoqueBaixo = meds.filter(m => m.quantidade <= 5);
+                const totalFaturamento = caixa.reduce((acc, item) => acc + Number(item.valor), 0);
+
+                // KPIs
+                document.getElementById("kpi-adm-faturamento").textContent = formatarMoeda(totalFaturamento);
+                document.getElementById("kpi-adm-consultas").textContent = ags.length;
+                document.getElementById("kpi-adm-consultas-info").textContent = `${concluidos} concluída(s) hoje`;
+                document.getElementById("kpi-adm-usuarios").textContent = usuarios.length;
+                document.getElementById("kpi-adm-estoque-baixo").textContent = estoqueBaixo.length;
+
+                // Resumo Agenda
+                const tbodyAgenda = document.getElementById("tbody-adm-resumo-agenda");
+                tbodyAgenda.innerHTML = ags.length === 0
+                    ? `<tr><td colspan="5" style="text-align:center; color:#64748b; padding:20px;">Nenhum atendimento registrado.</td></tr>`
+                    : ags.map(ag => {
+                        const statusMap = {
+                            "esperando": "Aguardando",
+                            "agendado": "Confirmado",
+                            "concluido": "Finalizado"
+                        };
+                        return `
+                            <tr>
+                                <td><strong>${ag.horario}</strong></td>
+                                <td><strong>${ag.pet}</strong></td>
+                                <td>${ag.tutor}</td>
+                                <td>${ag.motivo}</td>
+                                <td><span class="status-badge ${ag.status}">${statusMap[ag.status] || ag.status}</span></td>
+                            </tr>
+                        `;
+                    }).join("");
+
+                // Prioridades de Gestão (Lateral)
+                const listaPrioridades = document.getElementById("lista-adm-prioridades");
+                if (estoqueBaixo.length === 0) {
+                    listaPrioridades.innerHTML = `
+                        <li class="vet-alerta-item">
+                            <span class="material-symbols-outlined">verified</span>
+                            <div>
+                                <strong>Operação Estável</strong>
+                                <p>Todos os medicamentos da farmácia estão com estoque adequado.</p>
+                            </div>
+                        </li>
+                    `;
+                } else {
+                    listaPrioridades.innerHTML = estoqueBaixo.map(m => `
+                        <li class="vet-alerta-item">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <div>
+                                <strong>Reposição: ${m.nome}</strong>
+                                <p>Restam apenas ${m.quantidade} ${m.unidade} no estoque.</p>
+                            </div>
+                        </li>
+                    `).join("");
+                }
+
+                // Tabela de Usuários
+                const tbodyUsuarios = document.getElementById("tbody-adm-usuarios");
+                tbodyUsuarios.innerHTML = usuarios.map((u, index) => {
+                    const perfilInfo = nomesPerfis[u.tipo] || { texto: u.tipo, classe: "agendado" };
+                    return `
+                        <tr>
+                            <td><strong>${u.nome}</strong></td>
+                            <td>${u.email}</td>
+                            <td><span class="status-badge ${perfilInfo.classe}">${perfilInfo.texto}</span></td>
+                            <td>
+                                <button type="button" class="vet-btn-excluir btn-adm-excluir-user" data-index="${index}" title="Remover usuário">
+                                    <span class="material-symbols-outlined">delete</span>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+
+                // Tabela Financeiro
+                const tbodyFin = document.getElementById("tbody-adm-financeiro");
+                tbodyFin.innerHTML = caixa.map(c => `
+                    <tr>
+                        <td><strong>${c.horario}</strong></td>
+                        <td>${c.cliente}</td>
+                        <td>${c.servico}</td>
+                        <td>${c.forma}</td>
+                        <td><strong>${formatarMoeda(c.valor)}</strong></td>
+                    </tr>
+                `).join("");
+
+                // Tabela Auditoria de Estoque
+                document.getElementById("adm-tag-estoque").textContent = `${meds.length} itens monitorados`;
+                const tbodyEstoque = document.getElementById("tbody-adm-estoque");
+                tbodyEstoque.innerHTML = meds.map(m => {
+                    const baixo = m.quantidade <= 5;
+                    return `
+                        <tr>
+                            <td><strong>${m.nome}</strong></td>
+                            <td>${m.categoria}</td>
+                            <td>${m.quantidade} ${m.unidade}</td>
+                            <td><span class="status-badge ${baixo ? "esperando" : "concluido"}">${baixo ? "Estoque Baixo" : "Normal"}</span></td>
+                            <td>
+                                <button type="button" class="vet-btn-acao btn-adm-repor-med" data-id="${m.id}">
+                                    +10 Repor Lote
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            renderizarAdmin();
+
+            // Modais
+            function abrirModal(id) {
+                document.getElementById(id).classList.add("ativo");
+            }
+
+            document.getElementById("btn-adm-novo-usuario").addEventListener("click", () => abrirModal("modal-adm-usuario"));
+            document.getElementById("btn-adm-novo-lancamento").addEventListener("click", () => abrirModal("modal-adm-financeiro"));
+
+            document.querySelectorAll(".vet-modal-fechar").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.getElementById(btn.dataset.fechar).classList.remove("ativo");
+                });
+            });
+
+            // Salvar Novo Usuário
+            document.getElementById("form-adm-usuario").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const nome = document.getElementById("adm-user-nome").value.trim();
+                const email = document.getElementById("adm-user-email").value.trim();
+                const tipo = document.getElementById("adm-user-tipo").value;
+                const senha = document.getElementById("adm-user-senha").value;
+
+                usuarios.push({ nome, email, tipo, senha });
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usuarios));
+
+                renderizarAdmin();
+                this.reset();
+                document.getElementById("modal-adm-usuario").classList.remove("ativo");
+            });
+
+            // Salvar Lançamento Financeiro
+            document.getElementById("form-adm-financeiro").addEventListener("submit", function (e) {
+                e.preventDefault();
+                const agora = new Date();
+                const horaFormatada = agora.toTimeString().slice(0, 5);
+
+                caixa.unshift({
+                    id: "pag-" + Date.now(),
+                    horario: horaFormatada,
+                    cliente: document.getElementById("adm-fin-cliente").value.trim(),
+                    servico: document.getElementById("adm-fin-servico").value.trim(),
+                    forma: document.getElementById("adm-fin-forma").value,
+                    valor: parseFloat(document.getElementById("adm-fin-valor").value)
+                });
+                localStorage.setItem(CAIXA_STORAGE_KEY, JSON.stringify(caixa));
+
+                renderizarAdmin();
+                this.reset();
+                document.getElementById("modal-adm-financeiro").classList.remove("ativo");
+            });
+
+            // Ações nas tabelas (Excluir usuário / Repor lote de estoque)
+            document.body.addEventListener("click", function (e) {
+                const btnExcluirUser = e.target.closest(".btn-adm-excluir-user");
+                if (btnExcluirUser) {
+                    const idx = parseInt(btnExcluirUser.dataset.index);
+                    const alvo = usuarios[idx];
+                    if (alvo && confirm(`Deseja remover o acesso de "${alvo.nome}"?`)) {
+                        usuarios.splice(idx, 1);
+                        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usuarios));
+                        renderizarAdmin();
+                    }
+                    return;
+                }
+
+                const btnReporMed = e.target.closest(".btn-adm-repor-med");
+                if (btnReporMed) {
+                    const med = (painelVet.medicamentos || []).find(m => m.id === btnReporMed.dataset.id);
+                    if (med) {
+                        med.quantidade += 10;
+                        localStorage.setItem(VET_STORAGE_KEY, JSON.stringify(painelVet));
+                        renderizarAdmin();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

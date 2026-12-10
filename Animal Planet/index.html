@@ -1,0 +1,836 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Planet | Gestão Veterinária</title>
+
+    <style>
+        :root {
+            --vermelho: #c6283d;
+            --vermelho-escuro: #991b2b;
+            --fundo: #fff8f8;
+            --texto: #292929;
+            --cinza: #666;
+            --branco: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: var(--texto);
+            background: var(--branco);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px #00000010;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: var(--vermelho);
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
+        nav a {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--vermelho);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--vermelho);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--vermelho-escuro);
+        }
+
+        .btn-claro {
+            background: white;
+            color: var(--vermelho);
+            border: 1px solid var(--vermelho);
+        }
+
+        .menu-mobile {
+            display: none;
+            font-size: 28px;
+            border: none;
+            background: none;
+            color: var(--vermelho);
+            cursor: pointer;
+        }
+
+        .hero {
+            background: var(--fundo);
+            padding: 85px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 45px;
+        }
+
+        .hero-texto {
+            max-width: 570px;
+        }
+
+        .etiqueta {
+            color: var(--vermelho);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        h1 {
+            font-size: 48px;
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+
+        h1 span {
+            color: var(--vermelho);
+        }
+
+        .hero p {
+            color: var(--cinza);
+            margin-bottom: 25px;
+            font-size: 17px;
+        }
+
+        .hero-botoes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero-imagem {
+            background: #f7dfe2;
+            border-radius: 30px;
+            width: 420px;
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 125px;
+        }
+
+        .vantagens {
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: white;
+        }
+
+        .vantagens div {
+            font-weight: bold;
+            color: var(--vermelho-escuro);
+        }
+
+        section {
+            padding: 75px 7%;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .titulo-secao p {
+            color: var(--cinza);
+        }
+
+        .sobre {
+            background: white;
+            text-align: center;
+        }
+
+        .sobre-conteudo {
+            max-width: 800px;
+            margin: auto;
+            color: var(--cinza);
+            font-size: 17px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px #0000000c;
+            border: 1px solid #f1e3e5;
+        }
+
+        .card .icone {
+            font-size: 35px;
+        }
+
+        .card h3 {
+            margin: 12px 0;
+            color: var(--vermelho-escuro);
+        }
+
+        .card p {
+            color: var(--cinza);
+        }
+
+        .funcionalidades {
+            background: var(--fundo);
+        }
+
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .numero {
+            background: var(--vermelho);
+            color: white;
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .cta {
+            background: var(--vermelho);
+            color: white;
+            text-align: center;
+            padding: 65px 7%;
+        }
+
+        .cta h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            margin-bottom: 22px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--vermelho);
+        }
+
+        .contato {
+            background: var(--fundo);
+        }
+
+        .form-contato {
+            max-width: 550px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        footer {
+            background: #292020;
+            color: white;
+            padding: 35px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 8px 0;
+            color: #ddd;
+        }
+
+        @media (max-width: 850px) {
+            .menu-mobile {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 22px;
+                flex-direction: column;
+                box-shadow: 0 5px 10px #00000015;
+            }
+
+            nav.ativo {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-imagem {
+                width: 100%;
+            }
+
+            .hero-botoes {
+                justify-content: center;
+            }
+
+            .cards, .passos {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+        }
+   
+    </style>
+
+    <style>
+        /* ESTILO PROFISSIONAL ANIMAL PLANET */
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        header {
+            background: rgba(255,255,255,0.97);
+            border-bottom: 1px solid #f3e5e8;
+        }
+
+        .logo {
+            font-size: 27px;
+            letter-spacing: -1px;
+        }
+
+        nav a {
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c6283d;
+            transform: translateY(-2px);
+        }
+
+        .btn {
+            border-radius: 30px;
+            padding: 13px 25px;
+            box-shadow: 0 5px 14px #c6283d25;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #c6283d35;
+        }
+
+        .hero {
+            background:
+                radial-gradient(circle at 85% 15%, #f9dce1, transparent 30%),
+                linear-gradient(135deg, #fff8f8, #fff0f2);
+            min-height: 570px;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #ffe1e6;
+            padding: 8px 15px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            line-height: 1.9;
+        }
+
+        .hero-imagem {
+            border: 8px solid white;
+            box-shadow: 0 20px 50px #9b263522;
+            background: linear-gradient(145deg, #f8dce1, #fff0f2);
+            border-radius: 45px;
+            animation: flutuar 4s ease-in-out infinite;
+        }
+
+        .vantagens div {
+            background: #fff5f6;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .titulo-secao h2 {
+            font-size: 35px;
+            letter-spacing: -1px;
+        }
+
+        .titulo-secao h2::after {
+            content: "";
+            display: block;
+            width: 55px;
+            height: 4px;
+            background: #c6283d;
+            margin: 14px auto 0;
+            border-radius: 10px;
+        }
+
+        .sobre-conteudo {
+            background: #fff8f9;
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #f7e4e8;
+            line-height: 2;
+        }
+
+        .card {
+            border: 1px solid #f3e5e8;
+            border-radius: 20px;
+            padding: 30px;
+            transition: all .3s ease;
+            box-shadow: 0 7px 25px #5c1d2810;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px #5c1d2820;
+            border-color: #edbdc6;
+        }
+
+        .card .icone {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            background: #fff0f2;
+            border-radius: 18px;
+            font-size: 31px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            margin-top: 18px;
+        }
+
+        .card p {
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .numero {
+            width: 52px;
+            height: 52px;
+            box-shadow: 0 5px 14px #c6283d35;
+        }
+
+        .cta {
+            background: linear-gradient(120deg, #a91e32, #d6324b);
+        }
+
+        .cta h2 {
+            font-size: 38px;
+        }
+
+        .cta .btn {
+            background: white;
+            color: #c6283d;
+        }
+
+        .cta .btn:hover {
+            background: #ffe9ed;
+        }
+
+        .form-contato {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px #5c1d2810;
+            border: 1px solid #f3e5e8;
+        }
+
+        input, textarea {
+            border: 1px solid #eadde0;
+            outline: none;
+            transition: .3s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #c6283d;
+            box-shadow: 0 0 0 3px #c6283d18;
+        }
+
+        footer {
+            background: #261c20;
+            padding: 45px 7%;
+        }
+
+        footer a:hover {
+            color: #ff9eae;
+        }
+
+        @keyframes flutuar {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 850px) {
+            section {
+                padding: 60px 6%;
+            }
+
+            .hero {
+                padding: 65px 6%;
+            }
+
+            .hero-imagem {
+                min-height: 250px;
+                font-size: 90px;
+            }
+
+            .titulo-secao h2 {
+                font-size: 28px;
+            }
+
+            .cta h2 {
+                font-size: 29px;
+            }
+
+            .form-contato {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            h1 {
+                font-size: 33px;
+            }
+
+            .hero-botoes {
+                flex-direction: column;
+            }
+
+            .hero-botoes .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .vantagens {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .vantagens div {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+</head>
+
+<body>
+
+<header>
+    <a href="#inicio" class="logo">🐾 Animal Planet</a>
+
+    <button class="menu-mobile" onclick="abrirMenu()" aria-label="Abrir menu">
+        ☰
+    </button>
+
+    <nav id="menu">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+        <a href="login.html">Entrar</a>
+        <a href="cadastro.html" class="btn">Cadastrar</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="hero" id="inicio">
+        <div class="hero-texto">
+            <span class="etiqueta">GESTÃO VETERINÁRIA</span>
+
+            <h1>
+                Cuidar dos animais ficou
+                <span>mais fácil!</span>
+            </h1>
+
+            <p>
+                O Animal Planet é um sistema desenvolvido para ajudar
+                clínicas veterinárias a organizar seus animais,
+                consultas, agendamentos e prontuários.
+            </p>
+
+            <div class="hero-botoes">
+                <a href="cadastro.html" class="btn">Começar agora</a>
+                <a href="#sobre" class="btn btn-claro">Conhecer projeto</a>
+            </div>
+        </div>
+
+        <div class="hero-imagem">
+            🐶🐱
+        </div>
+    </section>
+
+    <div class="vantagens">
+        <div>✓ Cadastro de animais</div>
+        <div>✓ Controle de consultas</div>
+        <div>✓ Organização da clínica</div>
+    </div>
+
+    <section class="sobre" id="sobre">
+        <div class="titulo-secao">
+            <h2>Sobre o Animal Planet</h2>
+            <p>Conheça nossa proposta</p>
+        </div>
+
+        <div class="sobre-conteudo">
+            <p>
+                O Animal Planet é um projeto de sistema para gestão
+                veterinária. Ele foi pensado para facilitar a rotina
+                de clínicas e profissionais da área, reunindo em um
+                só lugar informações importantes sobre os animais
+                e seus atendimentos.
+            </p>
+            <br>
+            <p>
+                Nosso objetivo é oferecer uma ferramenta simples,
+                organizada e prática para auxiliar no cuidado
+                e acompanhamento dos pacientes.
+            </p>
+        </div>
+    </section>
+
+    <section class="funcionalidades" id="funcionalidades">
+        <div class="titulo-secao">
+            <h2>Principais funcionalidades</h2>
+            <p>Recursos para facilitar o dia a dia veterinário</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="icone">🐶</div>
+                <h3>Cadastro de animais</h3>
+                <p>Registre informações dos animais e seus responsáveis.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">📅</div>
+                <h3>Agenda</h3>
+                <p>Organize os horários e acompanhe os próximos atendimentos.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">🩺</div>
+                <h3>Consultas</h3>
+                <p>Visualize e organize as consultas veterinárias.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">📋</div>
+                <h3>Prontuários</h3>
+                <p>Consulte informações e históricos dos pacientes.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">👩‍⚕️</div>
+                <h3>Equipe veterinária</h3>
+                <p>Organize as informações dos profissionais da clínica.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">📊</div>
+                <h3>Relatórios</h3>
+                <p>Acompanhe dados e informações dos atendimentos.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="como-funciona">
+        <div class="titulo-secao">
+            <h2>Como funciona?</h2>
+            <p>Começar a utilizar é simples</p>
+        </div>
+
+        <div class="passos">
+            <article class="card">
+                <div class="numero">1</div>
+                <h3>Faça seu cadastro</h3>
+                <p>Crie uma conta para acessar o sistema.</p>
+            </article>
+
+            <article class="card">
+                <div class="numero">2</div>
+                <h3>Organize os dados</h3>
+                <p>Cadastre animais, responsáveis e informações importantes.</p>
+            </article>
+
+            <article class="card">
+                <div class="numero">3</div>
+                <h3>Utilize o painel</h3>
+                <p>Acesse as funções para organizar a rotina veterinária.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="funcionalidades">
+        <div class="titulo-secao">
+            <h2>Benefícios do sistema</h2>
+            <p>Mais organização para a rotina da clínica</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <div class="icone">⏰</div>
+                <h3>Economia de tempo</h3>
+                <p>Facilita a organização das tarefas do dia a dia.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">📁</div>
+                <h3>Informações organizadas</h3>
+                <p>Reúne os dados importantes em um único ambiente.</p>
+            </article>
+
+            <article class="card">
+                <div class="icone">❤️</div>
+                <h3>Melhor acompanhamento</h3>
+                <p>Ajuda a acompanhar os registros e atendimentos dos animais.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Conheça o Animal Planet!</h2>
+        <p>Comece a organizar a rotina da sua clínica veterinária.</p>
+        <a href="cadastro.html" class="btn">Criar minha conta</a>
+    </section>
+
+    <section class="contato" id="contato">
+        <div class="titulo-secao">
+            <h2>Entre em contato</h2>
+            <p>Envie sua mensagem para nossa equipe</p>
+        </div>
+
+        <form class="form-contato" onsubmit="enviarMensagem(event)">
+            <input type="text" placeholder="Seu nome" required>
+            <input type="email" placeholder="Seu e-mail" required>
+            <textarea placeholder="Digite sua mensagem" required></textarea>
+            <button type="submit" class="btn">Enviar mensagem</button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <h2>🐾 Animal Planet</h2>
+    <p>Sistema de gestão veterinária</p>
+    <p>
+        <a href="#inicio">Início</a> |
+        <a href="#sobre">Sobre</a> |
+        <a href="#funcionalidades">Funcionalidades</a> |
+        <a href="#contato">Contato</a>
+    </p>
+    <p>© 2026 Animal Planet. Projeto acadêmico.</p>
+</footer>
+
+<script>
+    function abrirMenu() {
+        document.getElementById("menu").classList.toggle("ativo");
+    }
+
+    function enviarMensagem(event) {
+        event.preventDefault();
+        alert("Mensagem recebida! Este formulário é uma demonstração.");
+        event.target.reset();
+    }
+
+    document.querySelectorAll("#menu a").forEach(function(link) {
+        link.addEventListener("click", function() {
+            document.getElementById("menu").classList.remove("ativo");
+        });
+    });
+</script>
+
+</body>
+</html>
